@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sustainable Development | UPSC Environment & Ecology</title>
+<meta name="description" content="Sustainable Development for UPSC — SDGs, Renewable Energy, Environmental Governance, Green Economy." />
+<link rel="stylesheet" href="style.css" />
+<style>
+.sdg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.sdg-card {
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: #fff;
+  transition: all var(--transition);
+  cursor: default;
+}
+.sdg-card:hover { transform: translateY(-3px); filter: brightness(1.1); }
+.sdg-num { font-size: 1.5rem; font-weight: 800; font-family: var(--font-head); }
+.sdg-title { font-size: .82rem; font-weight: 600; margin-top: .3rem; }
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🌿</div><span>EcoUPSC</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="ecology.html">Ecology</a><a href="biodiversity.html">Biodiversity</a>
+        <a href="environmental-issues.html">Issues</a><a href="climate-system.html">Climate</a>
+        <a href="conservation.html">Conservation</a><a href="international-agreements.html">Agreements</a>
+        <a href="indian-laws.html">Laws</a><a href="disaster-management.html">Disaster</a>
+        <a href="sustainable-development.html" class="active">SDGs</a><a href="quiz.html">Quiz</a><a href="notes.html">Notes</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search-wrap"><button class="nav-search-toggle" id="searchToggle">🔍</button>
+          <div class="search-box" id="searchBox"><div class="search-input-wrap"><span>🔍</span><input id="searchInput" type="text" placeholder="Search..." autocomplete="off" /></div><div class="search-results" id="searchResults"></div></div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a><a href="sustainable-development.html">♻️ SDGs</a>
+    <a href="quiz.html">📝 Quiz</a><a href="notes.html">📊 Notes</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">♻️ Chapter 9</div>
+    <h1>Sustainable <span class="gradient-text">Development</span></h1>
+    <p>SDGs, Agenda 2030, renewable energy, green economy, and environmental governance for sustainable future.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;">
+      <button class="bookmark-btn" data-bookmark="sustainable" data-label="Sustainable Development">🔖 Bookmark</button>
+      <span class="badge badge-green">🟢 High Weightage</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:3rem;padding-bottom:5rem;">
+  <div data-tabs>
+    <div class="tabs">
+      <button class="tab active" data-tab="concept">SD Concept</button>
+      <button class="tab" data-tab="sdgs">SDGs</button>
+      <button class="tab" data-tab="renewable">Renewable Energy</button>
+      <button class="tab" data-tab="green">Green Economy</button>
+      <button class="tab" data-tab="india">India's Action</button>
+    </div>
+
+    <!-- Concept -->
+    <div class="tab-pane active" data-pane="concept">
+      <h3 class="mb-2">🌍 What is Sustainable Development?</h3>
+      <p>The most widely used definition is from the <strong>Brundtland Commission Report (Our Common Future, 1987):</strong></p>
+      <div style="background:linear-gradient(135deg,var(--green-50),var(--sky-100));border-radius:var(--radius-lg);padding:1.5rem;margin:1rem 0;border-left:4px solid var(--accent);">
+        <p style="font-size:1rem;font-style:italic;color:var(--text);font-weight:500;">"Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs."</p>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-top:.5rem;">— Brundtland Commission, 1987 (World Commission on Environment and Development)</p>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card reveal">
+          <h4>3 Pillars of Sustainable Development</h4>
+          <div style="display:flex;flex-direction:column;gap:1rem;margin-top:.75rem;">
+            <div style="display:flex;gap:.75rem;align-items:center;">
+              <div style="width:50px;height:50px;background:var(--green-100);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">🌿</div>
+              <div><strong style="color:var(--accent);">Environmental:</strong><p style="font-size:.85rem;margin-top:.2rem;">Ecosystem integrity, biodiversity, clean air/water</p></div>
+            </div>
+            <div style="display:flex;gap:.75rem;align-items:center;">
+              <div style="width:50px;height:50px;background:var(--sky-100);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">💰</div>
+              <div><strong style="color:var(--sky-600);">Economic:</strong><p style="font-size:.85rem;margin-top:.2rem;">Growth, employment, innovation, efficiency</p></div>
+            </div>
+            <div style="display:flex;gap:.75rem;align-items:center;">
+              <div style="width:50px;height:50px;background:var(--earth-100);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">👥</div>
+              <div><strong style="color:var(--earth-500);">Social:</strong><p style="font-size:.85rem;margin-top:.2rem;">Equity, health, education, human rights</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal delay-1">
+          <h4>🌍 Historical Timeline</h4>
+          <ul style="font-size:.88rem;display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem;">
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">1972</span>Stockholm Conference — First UN Conference on Human Environment</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">1987</span>Brundtland Report — coined SD definition</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">1992</span>Rio Earth Summit — UNFCCC, CBD, UNCCD, Agenda 21</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">2000</span>Millennium Development Goals (MDGs) — 8 goals</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">2012</span>Rio+20 — Renewed commitment, "green economy"</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">2015</span>SDGs adopted — 17 goals, Agenda 2030</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="key-points reveal">
+        <h4>⚡ Key Concepts in Sustainable Development</h4>
+        <ul>
+          <li><strong>Intergenerational Equity:</strong> Fairness to future generations</li>
+          <li><strong>Intragenerational Equity:</strong> Fairness within present generation (North-South divide)</li>
+          <li><strong>Carrying Capacity:</strong> Maximum population an ecosystem can sustainably support</li>
+          <li><strong>Ecological Footprint:</strong> Land/water area needed to support a person's consumption</li>
+          <li><strong>Planetary Boundaries:</strong> Rockstrom (2009) — 9 Earth system boundaries; 4 already breached</li>
+          <li><strong>Circular Economy:</strong> Eliminate waste; keep materials in use (vs linear "take-make-dispose")</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SDGs -->
+    <div class="tab-pane" data-pane="sdgs">
+      <h3 class="mb-2">🎯 Sustainable Development Goals (SDGs)</h3>
+      <p>Adopted at UN in September 2015. <strong>17 goals, 169 targets, 232 indicators</strong>. To be achieved by <strong>2030</strong>. Successor to MDGs (2000-2015). All 193 UN member states committed.</p>
+
+      <div class="sdg-grid reveal">
+        <div class="sdg-card" style="background:#e5243b;"><div class="sdg-num">1</div><div class="sdg-title">🚫 No Poverty</div></div>
+        <div class="sdg-card" style="background:#dda63a;"><div class="sdg-num">2</div><div class="sdg-title">🌾 Zero Hunger</div></div>
+        <div class="sdg-card" style="background:#4c9f38;"><div class="sdg-num">3</div><div class="sdg-title">💊 Good Health</div></div>
+        <div class="sdg-card" style="background:#c5192d;"><div class="sdg-num">4</div><div class="sdg-title">📚 Quality Education</div></div>
+        <div class="sdg-card" style="background:#ff3a21;"><div class="sdg-num">5</div><div class="sdg-title">⚖️ Gender Equality</div></div>
+        <div class="sdg-card" style="background:#26bde2;"><div class="sdg-num">6</div><div class="sdg-title">💧 Clean Water</div></div>
+        <div class="sdg-card" style="background:#fcc30b;"><div class="sdg-num">7</div><div class="sdg-title">⚡ Clean Energy</div></div>
+        <div class="sdg-card" style="background:#a21942;"><div class="sdg-num">8</div><div class="sdg-title">💼 Decent Work</div></div>
+        <div class="sdg-card" style="background:#fd6925;"><div class="sdg-num">9</div><div class="sdg-title">🏭 Industry & Innovation</div></div>
+        <div class="sdg-card" style="background:#dd1367;"><div class="sdg-num">10</div><div class="sdg-title">📉 Reduced Inequalities</div></div>
+        <div class="sdg-card" style="background:#fd9d24;"><div class="sdg-num">11</div><div class="sdg-title">🏙️ Sustainable Cities</div></div>
+        <div class="sdg-card" style="background:#bf8b2e;"><div class="sdg-num">12</div><div class="sdg-title">♻️ Responsible Consumption</div></div>
+        <div class="sdg-card" style="background:#3f7e44;"><div class="sdg-num">13</div><div class="sdg-title">🌡️ Climate Action</div></div>
+        <div class="sdg-card" style="background:#0a97d9;"><div class="sdg-num">14</div><div class="sdg-title">🌊 Life Below Water</div></div>
+        <div class="sdg-card" style="background:#56c02b;"><div class="sdg-num">15</div><div class="sdg-title">🌳 Life on Land</div></div>
+        <div class="sdg-card" style="background:#00689d;"><div class="sdg-num">16</div><div class="sdg-title">☮️ Peace & Justice</div></div>
+        <div class="sdg-card" style="background:#19486a;"><div class="sdg-num">17</div><div class="sdg-title">🤝 Partnerships</div></div>
+      </div>
+
+      <div class="upsc-note reveal">
+        <div class="upsc-note-label">📌 UPSC Focus SDGs</div>
+        <p>Most UPSC questions relate to <strong>SDG 6 (Clean Water), SDG 7 (Clean Energy), SDG 11 (Sustainable Cities), SDG 13 (Climate Action), SDG 14 (Ocean Life), SDG 15 (Land Life)</strong>. India's performance: Good on SDG 1, 3, 7; Needs improvement on SDG 6, 13, 15. NITI Aayog publishes annual <strong>SDG India Index</strong> tracking all states' progress.</p>
+      </div>
+    </div>
+
+    <!-- Renewable Energy -->
+    <div class="tab-pane" data-pane="renewable">
+      <h3 class="mb-2">☀️ Renewable Energy in India</h3>
+      <div class="infographic reveal mt-2">
+        <div class="info-card"><div class="info-icon">☀️</div><div class="info-value" data-count="73">0</div><div class="info-label">GW Solar Installed (2023)</div></div>
+        <div class="info-card"><div class="info-icon">💨</div><div class="info-value" data-count="44">0</div><div class="info-label">GW Wind Installed (2023)</div></div>
+        <div class="info-card"><div class="info-icon">⚡</div><div class="info-value" data-count="500">0</div><div class="info-label">GW RE Target by 2030</div></div>
+        <div class="info-card"><div class="info-icon">🌊</div><div class="info-value" data-count="2070">0</div><div class="info-label">Net Zero Target (Year)</div></div>
+        <div class="info-card"><div class="info-icon">🌿</div><div class="info-value" data-count="43">0</div><div class="info-label">% Non-Fossil Energy (2024)</div></div>
+      </div>
+
+      <div class="table-wrap reveal mt-3">
+        <table>
+          <thead><tr><th>Source</th><th>Potential</th><th>Current Capacity</th><th>States</th></tr></thead>
+          <tbody>
+            <tr><td>☀️ Solar</td><td>748 GW</td><td>73 GW</td><td>Rajasthan, Gujarat, MP, AP</td></tr>
+            <tr><td>💨 Wind</td><td>302 GW (onshore)</td><td>44 GW</td><td>TN, Gujarat, Rajasthan, Karnataka</td></tr>
+            <tr><td>💧 Hydro</td><td>145 GW</td><td>47 GW</td><td>NE India, HP, Uttarakhand</td></tr>
+            <tr><td>🌊 Offshore Wind</td><td>70 GW+</td><td>Nascent</td><td>Gujarat, TN coastline</td></tr>
+            <tr><td>🌿 Biomass</td><td>17 GW</td><td>10.6 GW</td><td>UP, Maharashtra, Karnataka</td></tr>
+            <tr><td>🔥 Geothermal</td><td>Potential</td><td>Pilot only</td><td>Ladakh, Chhattisgarh</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card reveal">
+          <h4>🌞 Key Solar Initiatives</h4>
+          <ul style="font-size:.88rem;display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem;">
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--earth-500);">→</span>International Solar Alliance (ISA) — India-France led; 120+ countries</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--earth-500);">→</span>PM Surya Ghar: Free Electricity Scheme (1 crore rooftop solar 2024)</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--earth-500);">→</span>Kusum Scheme: Solar pumps for farmers (3.5 million pumps)</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--earth-500);">→</span>Solar Parks: Bhadla (Rajasthan) — world's largest solar park</li>
+          </ul>
+        </div>
+        <div class="card reveal delay-1">
+          <h4>💚 Green Hydrogen</h4>
+          <p style="font-size:.88rem;margin:.5rem 0;">India launched National Green Hydrogen Mission (2023) — $2.4 billion investment.</p>
+          <ul style="font-size:.88rem;display:flex;flex-direction:column;gap:.4rem;">
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--green-600);">✅</span>Target: 5 million tonnes/year production by 2030</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--green-600);">✅</span>Green H₂: produced using renewable energy + electrolysis</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--green-600);">✅</span>India becomes export hub for green hydrogen to Japan, EU</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--green-600);">✅</span>Replaces grey hydrogen (from natural gas)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Green Economy -->
+    <div class="tab-pane" data-pane="green">
+      <h3 class="mb-2">🌿 Green Economy & Environmental Governance</h3>
+      <div class="accordion">
+        <div class="accordion-item open">
+          <div class="accordion-header">🌀 Circular Economy <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p>An economic system aimed at eliminating waste and the continual use of resources. Contrasts with linear economy (take-make-dispose).</p>
+            <ul>
+              <li><strong>3R Principle:</strong> Reduce, Reuse, Recycle — extended to 6R (Re-design, Refuse)</li>
+              <li>India's Circular Economy focus: Extended Producer Responsibility (EPR) for plastic</li>
+              <li>E-Waste rules 2022: EPR targets for electronics manufacturers</li>
+              <li>EU's Circular Economy Action Plan is the global reference point</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">💰 Environmental Economics <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p>Framework for valuing and internalizing environmental costs into economic decisions.</p>
+            <ul>
+              <li><strong>Natural Capital Accounting:</strong> Include ecosystem services in GDP (Green GDP)</li>
+              <li><strong>Ecosystem Services:</strong> Provisioning, Regulating, Cultural, Supporting</li>
+              <li><strong>TEEB:</strong> The Economics of Ecosystems and Biodiversity — values nature</li>
+              <li><strong>Carbon Pricing:</strong> Carbon tax or cap-and-trade to internalize GHG cost</li>
+              <li><strong>Externalities:</strong> Pollution costs not reflected in market price (market failure)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">🌆 Smart Cities & Urban Sustainability <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p>India's Smart Cities Mission (2015) — 100 cities; focus on ICT-enabled, sustainable urban development.</p>
+            <ul>
+              <li>AMRUT (2.0): Urban water supply, sewerage, green spaces</li>
+              <li>Urban Heat Island effect: cities 2-5°C hotter than surroundings</li>
+              <li>Urban Flooding: Impervious surfaces + poor drainage; SuDS (Sustainable Urban Drainage)</li>
+              <li>15-Minute City concept: All amenities within 15-min walk/cycle</li>
+              <li>Nature-Based Solutions (NbS): Urban forests, green roofs, wetland restoration</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">🌍 Ecosystem Services <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p>Benefits humans receive from ecosystems. Classified by Millennium Ecosystem Assessment (2005):</p>
+            <ul>
+              <li><strong>Provisioning:</strong> Food, water, timber, genetic resources, medicines</li>
+              <li><strong>Regulating:</strong> Climate regulation, flood control, water purification, pollination</li>
+              <li><strong>Cultural:</strong> Recreation, spiritual, aesthetic, education values</li>
+              <li><strong>Supporting:</strong> Nutrient cycling, soil formation, primary production (enables all others)</li>
+              <li>Global ecosystem services value: ~$125 trillion/year (Costanza et al. 2014)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- India's Action -->
+    <div class="tab-pane" data-pane="india">
+      <h3 class="mb-2">🇮🇳 India's Sustainable Development Journey</h3>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Initiative</th><th>Year</th><th>Key Feature</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NAPCC (National Action Plan: Climate Change)</strong></td><td>2008</td><td>8 National Missions: Solar, Enhanced Energy Efficiency, Sustainable Habitat, Water, Himalayan Ecosystem, Green India, Sustainable Agriculture, Climate Change Knowledge</td></tr>
+            <tr><td><strong>International Solar Alliance (ISA)</strong></td><td>2015</td><td>India-France initiative; 120+ countries; headquartered in Gurugram</td></tr>
+            <tr><td><strong>CDRI (Coalition for DRR Infrastructure)</strong></td><td>2019</td><td>India-led multilateral body for climate-resilient infrastructure</td></tr>
+            <tr><td><strong>LiFE (Lifestyle for Environment)</strong></td><td>2022</td><td>PM Modi's global movement for pro-planet lifestyle choices</td></tr>
+            <tr><td><strong>National Green Hydrogen Mission</strong></td><td>2023</td><td>₹20,000 crore; 5 MMTPA green H₂ by 2030; export hub</td></tr>
+            <tr><td><strong>Panchamrit</strong></td><td>2021</td><td>India's 5 climate targets at COP26: 500 GW RE; 50% non-fossil; 1 billion tonne CO₂ reduction; 45% emission intensity cut; Net zero 2070</td></tr>
+            <tr><td><strong>One Sun One World One Grid</strong></td><td>2021</td><td>International solar grid connectivity vision</td></tr>
+            <tr><td><strong>PM Surya Ghar</strong></td><td>2024</td><td>Free rooftop solar for 1 crore households; ₹78,000 crore scheme</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-points reveal mt-3">
+        <h4>⚡ Key Points — India's Climate Commitments (Panchamrit)</h4>
+        <ul>
+          <li>500 GW non-fossil electricity capacity by 2030</li>
+          <li>50% electricity from renewable energy by 2030</li>
+          <li>Reduce 1 billion tonnes CO₂ equivalent cumulative by 2030</li>
+          <li>Reduce emission intensity of GDP by 45% by 2030 (over 2005)</li>
+          <li>Net Zero emissions by 2070</li>
+          <li>India updated NDC (2022) enshrines Panchamrit targets</li>
+        </ul>
+      </div>
+
+      <div class="case-study reveal">
+        <div class="case-study-header">📁 Case Study: India's Renewable Energy Success Story</div>
+        <div class="case-study-body">
+          <p>India has become a global leader in renewable energy. In 2014, renewable capacity was ~35 GW; by 2024, it crossed 190 GW — a 5.5× increase in 10 years. India achieved its NDC target of 40% non-fossil power capacity 9 years early (2021). The Bhadla Solar Park in Rajasthan is the world's largest at 2,245 MW. India's solar module manufacturing capacity is scaling up to reduce import dependence. The country has created 700,000+ direct jobs in the renewable sector. International Solar Alliance has facilitated $300 billion in clean energy investments globally.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <a href="index.html" class="nav-logo" style="font-size:.9rem;"><div class="logo-icon" style="width:28px;height:28px;font-size:.8rem;">🌿</div><span>EcoUPSC</span></a>
+      <div style="display:flex;gap:1rem;">
+        <a href="disaster-management.html" class="btn btn-secondary btn-sm">← Disasters</a>
+        <a href="quiz.html" class="btn btn-primary btn-sm">Take Quiz →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

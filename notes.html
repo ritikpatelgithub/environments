@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notes & Progress | UPSC Environment & Ecology</title>
+<meta name="description" content="Track your UPSC Environment & Ecology learning progress, view study notes, and download PDF summaries." />
+<link rel="stylesheet" href="style.css" />
+<style>
+.progress-dashboard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+.topic-progress-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.topic-progress-item:last-child { border-bottom: none; }
+.tp-icon { font-size: 1.3rem; width: 36px; text-align: center; flex-shrink: 0; }
+.tp-info { flex: 1; }
+.tp-title { font-size: .9rem; font-weight: 600; color: var(--text); }
+.tp-status { font-size: .75rem; color: var(--text-muted); margin-top: .15rem; }
+.tp-badge { flex-shrink: 0; }
+.notes-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all var(--transition);
+}
+.notes-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.notes-card h4 { margin-bottom: .5rem; }
+.notes-card p { font-size: .85rem; color: var(--text-muted); margin-bottom: 1rem; }
+.bookmark-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  margin-bottom: .5rem;
+  gap: .75rem;
+}
+.bookmark-list-item a { font-size: .9rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.bookmark-list-item a:hover { color: var(--accent); }
+.remove-bm { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: .85rem; padding: .2rem; transition: color var(--transition); }
+.remove-bm:hover { color: var(--danger); }
+.achievement-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+.achievement {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  transition: all var(--transition);
+}
+.achievement.unlocked { border-color: var(--green-400); background: linear-gradient(135deg, var(--green-50), #fff); }
+[data-theme="dark"] .achievement.unlocked { background: linear-gradient(135deg, rgba(74,222,128,.08), transparent); }
+.achievement.unlocked:hover { transform: scale(1.05); }
+.ach-icon { font-size: 2rem; margin-bottom: .4rem; filter: grayscale(1); opacity: .4; }
+.achievement.unlocked .ach-icon { filter: none; opacity: 1; }
+.ach-title { font-size: .78rem; font-weight: 600; color: var(--text-muted); }
+.achievement.unlocked .ach-title { color: var(--accent); }
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🌿</div><span>EcoUPSC</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="ecology.html">Ecology</a><a href="biodiversity.html">Biodiversity</a>
+        <a href="environmental-issues.html">Issues</a><a href="climate-system.html">Climate</a>
+        <a href="conservation.html">Conservation</a><a href="international-agreements.html">Agreements</a>
+        <a href="indian-laws.html">Laws</a><a href="disaster-management.html">Disaster</a>
+        <a href="sustainable-development.html">SDGs</a><a href="quiz.html">Quiz</a><a href="notes.html" class="active">Notes</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search-wrap"><button class="nav-search-toggle" id="searchToggle">🔍</button>
+          <div class="search-box" id="searchBox"><div class="search-input-wrap"><span>🔍</span><input id="searchInput" type="text" placeholder="Search..." autocomplete="off" /></div><div class="search-results" id="searchResults"></div></div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a><a href="quiz.html">📝 Quiz</a><a href="notes.html">📊 Notes</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">📊 Dashboard</div>
+    <h1>Notes &amp; <span class="gradient-text">Progress</span></h1>
+    <p>Track your learning journey, download study notes, and manage your bookmarks.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top:2.5rem;padding-bottom:5rem;">
+  <div data-tabs>
+    <div class="tabs">
+      <button class="tab active" data-tab="progress">Progress Dashboard</button>
+      <button class="tab" data-tab="notes">Study Notes</button>
+      <button class="tab" data-tab="bookmarks">Bookmarks</button>
+      <button class="tab" data-tab="achievements">Achievements</button>
+    </div>
+
+    <!-- Progress Dashboard -->
+    <div class="tab-pane active" data-pane="progress">
+      <div class="grid-2" style="gap:2rem;align-items:start;">
+        <!-- Overall Score -->
+        <div>
+          <div class="progress-dashboard">
+            <h3 style="margin-bottom:1.5rem;">📊 Overall Progress</h3>
+            <!-- Big Circle Gauge -->
+            <div style="text-align:center;margin-bottom:1.5rem;">
+              <div style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--accent) 0% var(--prog-pct, 0%), var(--border) 0%);padding:6px;">
+                <div style="width:100%;height:100%;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <div style="font-size:2rem;font-weight:800;color:var(--accent);font-family:var(--font-head);" id="bigProgress">0%</div>
+                  <div style="font-size:.75rem;color:var(--text-muted);">Completed</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-around;margin-bottom:1.5rem;">
+              <div style="text-align:center;">
+                <div style="font-size:1.5rem;font-weight:800;color:var(--accent);font-family:var(--font-head);" id="topicsDone">0</div>
+                <div style="font-size:.78rem;color:var(--text-muted);">Topics Visited</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.5rem;font-weight:800;color:var(--sky-500);font-family:var(--font-head);" id="topicsLeft">10</div>
+                <div style="font-size:.78rem;color:var(--text-muted);">Remaining</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.5rem;font-weight:800;color:var(--earth-500);font-family:var(--font-head);" id="quizScore">-</div>
+                <div style="font-size:.78rem;color:var(--text-muted);">Quiz Score</div>
+              </div>
+            </div>
+            <!-- Topic-wise progress -->
+            <div id="topicProgressList"></div>
+          </div>
+        </div>
+
+        <!-- Quick Actions + Tip -->
+        <div>
+          <div class="card" style="margin-bottom:1.5rem;">
+            <h4>⚡ Quick Actions</h4>
+            <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;">
+              <a href="ecology.html" class="btn btn-primary" style="justify-content:flex-start;">🌿 Continue: Ecology Basics</a>
+              <a href="quiz.html" class="btn btn-sky" style="justify-content:flex-start;">📝 Take Practice Quiz</a>
+              <button class="btn btn-secondary" onclick="downloadNotes()" style="justify-content:flex-start;">⬇️ Download PDF Notes</button>
+              <button class="btn btn-secondary" onclick="clearProgress()" style="justify-content:flex-start;color:var(--danger);border-color:var(--danger);">🗑️ Reset Progress</button>
+            </div>
+          </div>
+
+          <div class="upsc-note">
+            <div class="upsc-note-label">📌 Study Tip</div>
+            <p>Environment & Ecology carries <strong>12-18 questions</strong> in UPSC Prelims. Prioritize: Biodiversity Hotspots, International Agreements (Paris/Montreal), Protected Areas, and Pollution Laws. Review current events monthly.</p>
+          </div>
+
+          <div class="card mt-3">
+            <h4>🎯 UPSC Exam Readiness</h4>
+            <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;">
+              <div class="progress-wrap">
+                <div class="progress-label"><span>Ecology</span><span id="rEcology">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="rEcologyBar" style="width:0%"></div></div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-label"><span>Biodiversity</span><span id="rBio">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="rBioBar" style="width:0%"></div></div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-label"><span>Climate System</span><span id="rClimate">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="rClimateBar" style="width:0%"></div></div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-label"><span>Agreements</span><span id="rAgreements">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="rAgreementsBar" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Study Notes -->
+    <div class="tab-pane" data-pane="notes">
+      <h3 class="mb-3">📚 Study Notes — Key Formulas & Quick Reference</h3>
+
+      <div class="grid-2">
+        <div class="notes-card reveal">
+          <h4>🌿 Ecology Quick Notes</h4>
+          <p>Core formulas and definitions for ecology</p>
+          <div class="key-points" style="margin:0;">
+            <ul>
+              <li>GPP = NPP + Respiration</li>
+              <li>Energy transfer: 10% per trophic level (Lindemann 1942)</li>
+              <li>Pyramid of Energy: ALWAYS upright</li>
+              <li>Biomass inverted: Aquatic ecosystem</li>
+              <li>Numbers inverted: Parasitic food chain</li>
+              <li>Ecotone → Edge Effect → Higher biodiversity</li>
+            </ul>
+          </div>
+          <a href="ecology.html" class="btn btn-primary btn-sm mt-3">📖 Study Topic</a>
+        </div>
+
+        <div class="notes-card reveal delay-1">
+          <h4>🦋 Biodiversity Quick Notes</h4>
+          <p>Hotspots, conservation, and conventions</p>
+          <div class="key-points" style="margin:0;">
+            <ul>
+              <li>Hotspot: ≥1500 endemic plants + ≥70% habitat lost</li>
+              <li>India hotspots: Eastern Himalayas + Western Ghats</li>
+              <li>36 global hotspots (Norman Myers, 1988)</li>
+              <li>In-situ: Natural habitat; Ex-situ: Outside habitat</li>
+              <li>India: 17th megadiverse country, 2.4% land, 8.1% species</li>
+              <li>CBD (1992): Conservation + Sustainable Use + ABS</li>
+            </ul>
+          </div>
+          <a href="biodiversity.html" class="btn btn-primary btn-sm mt-3">📖 Study Topic</a>
+        </div>
+
+        <div class="notes-card reveal">
+          <h4>🌍 Climate Quick Notes</h4>
+          <p>GHGs, agreements, and temperature targets</p>
+          <div class="key-points" style="margin:0;">
+            <ul>
+              <li>GWP Reference: CO₂=1, CH₄=25, N₂O=298, SF₆=23,900</li>
+              <li>Paris Agreement: 1.5°C target; NDCs every 5 years</li>
+              <li>India Net Zero: 2070; Panchamrit commitments</li>
+              <li>Ozone layer: 15-35 km altitude (stratosphere)</li>
+              <li>Montreal Protocol: Most successful env. treaty</li>
+              <li>IPCC AR6 (2021): "Code Red" — 1.5°C by 2030s</li>
+            </ul>
+          </div>
+          <a href="climate-system.html" class="btn btn-primary btn-sm mt-3">📖 Study Topic</a>
+        </div>
+
+        <div class="notes-card reveal delay-1">
+          <h4>🏛️ Laws Quick Notes</h4>
+          <p>Key legislation, articles, and judicial principles</p>
+          <div class="key-points" style="margin:0;">
+            <ul>
+              <li>Art. 48-A (DPSP): State shall protect environment</li>
+              <li>Art. 51-A(g) (FD): Citizens' duty to protect nature</li>
+              <li>Art. 21: Right to clean environment (judicial interpretation)</li>
+              <li>EPA 1986: Umbrella legislation (post-Bhopal)</li>
+              <li>WPA 1972: Schedule I = highest protection</li>
+              <li>FRA 2006: Tribal forest rights recognition</li>
+            </ul>
+          </div>
+          <a href="indian-laws.html" class="btn btn-primary btn-sm mt-3">📖 Study Topic</a>
+        </div>
+
+        <div class="notes-card reveal">
+          <h4>🛡️ Conservation Quick Notes</h4>
+          <p>Protected areas, tiger projects, and reserves</p>
+          <div class="key-points" style="margin:0;">
+            <ul>
+              <li>India: 106 NPs, 567 WLS, 18 BRs, 54 Tiger Reserves</li>
+              <li>First NP: Jim Corbett (1936); First Tiger Reserve: Jim Corbett</li>
+              <li>Largest NP: Hemis (Ladakh, 3,350 km²)</li>
+              <li>Largest Ramsar Site in India: Sundarbans</li>
+              <li>First Ramsar Sites: Chilika + Keoladeo (1981)</li>
+              <li>Project Tiger (1973); Project Elephant (1992)</li>
+            </ul>
+          </div>
+          <a href="conservation.html" class="btn btn-primary btn-sm mt-3">📖 Study Topic</a>
+        </div>
+
+        <div class="notes-card reveal delay-1">
+          <h4>⚠️ Pollution Quick Notes</h4>
+          <p>Pollutants, effects, and key standards</p>
+          <div class="key-points" style="margin:0;">
+            <ul>
+              <li>PM2.5: Most dangerous; penetrates bloodstream</li>
+              <li>BOD high → polluted water; DO low → stressed ecosystem</li>
+              <li>Acid Rain pH: below 5.6 (normal rain: 5.6)</li>
+              <li>Photochemical smog: NOₓ + VOCs + UV → O₃ + PAN</li>
+              <li>Minamata disease: Mercury; Itai-Itai: Cadmium</li>
+              <li>Blue Baby Syndrome: Nitrate in drinking water</li>
+            </ul>
+          </div>
+          <a href="environmental-issues.html" class="btn btn-primary btn-sm mt-3">📖 Study Topic</a>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <h4 class="mt-4 mb-2">📊 Important Comparison Table</h4>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Topic</th><th>Key Person/Year</th><th>What</th><th>UPSC Relevance</th></tr></thead>
+          <tbody>
+            <tr><td>Ecosystem</td><td>A.G. Tansley, 1935</td><td>Coined term "ecosystem"</td><td>High</td></tr>
+            <tr><td>Biodiversity</td><td>E.O. Wilson, 1985</td><td>Popularized "biodiversity"</td><td>High</td></tr>
+            <tr><td>Hotspots</td><td>Norman Myers, 1988</td><td>Concept of biodiversity hotspots</td><td>Very High</td></tr>
+            <tr><td>10% Law</td><td>R. Lindemann, 1942</td><td>Energy transfer efficiency</td><td>Very High</td></tr>
+            <tr><td>Ecological Pyramids</td><td>Charles Elton, 1927</td><td>Eltonian Pyramids</td><td>High</td></tr>
+            <tr><td>Brundtland Report</td><td>WCED, 1987</td><td>Sustainable Development definition</td><td>Very High</td></tr>
+            <tr><td>CBD</td><td>Rio, 1992</td><td>3 biodiversity objectives</td><td>Very High</td></tr>
+            <tr><td>Montreal Protocol</td><td>1987 (in force 1989)</td><td>ODS phase-out; most successful treaty</td><td>Very High</td></tr>
+            <tr><td>Paris Agreement</td><td>COP21, 2015</td><td>1.5°C target; NDCs</td><td>Essential</td></tr>
+            <tr><td>Sendai Framework</td><td>2015-2030</td><td>Disaster Risk Reduction; 4 priorities</td><td>High</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bookmarks -->
+    <div class="tab-pane" data-pane="bookmarks">
+      <h3 class="mb-3">🔖 Your Bookmarks</h3>
+      <div id="bookmarkList">
+        <div style="text-align:center;padding:3rem;color:var(--text-muted);">
+          <div style="font-size:3rem;margin-bottom:1rem;">🔖</div>
+          <p>No bookmarks yet! Click 🔖 Bookmark on any topic page to save it here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="tab-pane" data-pane="achievements">
+      <h3 class="mb-3">🏆 Achievements</h3>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Unlock achievements by studying topics and taking quizzes.</p>
+      <div class="achievement-grid" id="achievementsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <a href="index.html" class="nav-logo" style="font-size:.9rem;"><div class="logo-icon" style="width:28px;height:28px;font-size:.8rem;">🌿</div><span>EcoUPSC</span></a>
+      <span style="font-size:.8rem;color:var(--text-muted);">🌿 Master Environment. Clear UPSC.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop">↑</button>
+<script src="script.js"></script>
+<script>
+const TOPICS = [
+  { key: 'ecology.html', label: 'Ecology Basics', icon: '🌿' },
+  { key: 'biodiversity.html', label: 'Biodiversity', icon: '🦋' },
+  { key: 'environmental-issues.html', label: 'Environmental Issues', icon: '⚠️' },
+  { key: 'climate-system.html', label: 'Climate System', icon: '🌡️' },
+  { key: 'conservation.html', label: 'Conservation', icon: '🏔️' },
+  { key: 'international-agreements.html', label: 'International Agreements', icon: '🌐' },
+  { key: 'indian-laws.html', label: 'Indian Laws', icon: '⚖️' },
+  { key: 'disaster-management.html', label: 'Disaster Management', icon: '🆘' },
+  { key: 'sustainable-development.html', label: 'Sustainable Development', icon: '♻️' },
+  { key: 'quiz.html', label: 'Quiz Completed', icon: '📝' },
+];
+
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem('ee-progress')) || {}; }
+  catch { return {}; }
+}
+
+function buildProgressDashboard() {
+  const p = getProgress();
+  const done = TOPICS.filter(t => p[t.key]).length;
+  const total = TOPICS.length;
+  const pct = Math.round((done / total) * 100);
+
+  document.getElementById('bigProgress').textContent = pct + '%';
+  document.getElementById('topicsDone').textContent = done;
+  document.getElementById('topicsLeft').textContent = total - done;
+
+  // Quiz score
+  const qs = JSON.parse(localStorage.getItem('ee-quiz-score') || 'null');
+  document.getElementById('quizScore').textContent = qs ? qs.pct + '%' : '-';
+
+  // CSS variable for conic gradient
+  document.querySelector('[id="bigProgress"]').closest('div').parentElement.style.setProperty('--prog-pct', pct + '%');
+
+  // Topic list
+  const list = document.getElementById('topicProgressList');
+  list.innerHTML = TOPICS.map(t => {
+    const visited = !!p[t.key];
+    return `
+      <div class="topic-progress-item">
+        <span class="tp-icon">${t.icon}</span>
+        <div class="tp-info">
+          <div class="tp-title">${t.label}</div>
+          <div class="tp-status">${visited ? '✅ Completed' : '⭕ Not visited yet'}</div>
+        </div>
+        <div class="tp-badge">
+          ${visited
+            ? '<span class="badge badge-green">Done</span>'
+            : `<a href="${t.key}" class="btn btn-secondary btn-sm">Start</a>`}
+        </div>
+      </div>`;
+  }).join('');
+
+  // Readiness bars
+  const bars = [
+    { id: 'rEcology', bar: 'rEcologyBar', key: 'ecology.html', val: 100 },
+    { id: 'rBio', bar: 'rBioBar', key: 'biodiversity.html', val: 100 },
+    { id: 'rClimate', bar: 'rClimateBar', key: 'climate-system.html', val: 100 },
+    { id: 'rAgreements', bar: 'rAgreementsBar', key: 'international-agreements.html', val: 100 },
+  ];
+  bars.forEach(b => {
+    const v = p[b.key] ? b.val : 0;
+    document.getElementById(b.id).textContent = v + '%';
+    document.getElementById(b.bar).style.width = v + '%';
+  });
+}
+
+function buildBookmarks() {
+  const bms = JSON.parse(localStorage.getItem('ee-bookmarks') || '[]');
+  const list = document.getElementById('bookmarkList');
+  if (!bms.length) {
+    list.innerHTML = '<div style="text-align:center;padding:3rem;color:var(--text-muted);"><div style="font-size:3rem;margin-bottom:1rem;">🔖</div><p>No bookmarks yet! Click 🔖 Bookmark on any topic page to save it here.</p></div>';
+    return;
+  }
+  list.innerHTML = bms.map(b => `
+    <div class="bookmark-list-item">
+      <a href="${b.href || '#'}">🔖 ${b.label || b.id}</a>
+      <span style="font-size:.75rem;color:var(--text-muted);">${new Date(b.ts).toLocaleDateString()}</span>
+      <button class="remove-bm" onclick="removeBookmark('${b.id}')">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function removeBookmark(id) {
+  let bms = JSON.parse(localStorage.getItem('ee-bookmarks') || '[]');
+  bms = bms.filter(b => b.id !== id);
+  localStorage.setItem('ee-bookmarks', JSON.stringify(bms));
+  buildBookmarks();
+}
+
+function buildAchievements() {
+  const p = getProgress();
+  const done = TOPICS.filter(t => p[t.key]).length;
+  const qs = JSON.parse(localStorage.getItem('ee-quiz-score') || 'null');
+
+  const achievements = [
+    { icon: '🌱', title: 'First Step', desc: 'Visit 1 topic', unlocked: done >= 1 },
+    { icon: '📚', title: 'Explorer', desc: 'Visit 3 topics', unlocked: done >= 3 },
+    { icon: '🌿', title: 'Scholar', desc: 'Visit 5 topics', unlocked: done >= 5 },
+    { icon: '🦋', title: 'Expert', desc: 'Visit all 10 topics', unlocked: done >= 10 },
+    { icon: '📝', title: 'Quiz Taker', desc: 'Complete the quiz', unlocked: !!qs },
+    { icon: '🥇', title: 'Quiz Master', desc: 'Score 80%+ in quiz', unlocked: qs && qs.pct >= 80 },
+    { icon: '🔖', title: 'Bookworm', desc: 'Save 3 bookmarks', unlocked: (JSON.parse(localStorage.getItem('ee-bookmarks') || '[]')).length >= 3 },
+    { icon: '🏆', title: 'UPSC Ready', desc: 'Complete all + 80% quiz', unlocked: done >= 10 && qs && qs.pct >= 80 },
+  ];
+
+  document.getElementById('achievementsGrid').innerHTML = achievements.map(a => `
+    <div class="achievement ${a.unlocked ? 'unlocked' : ''}" title="${a.desc}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-title">${a.title}</div>
+      <div style="font-size:.7rem;color:var(--text-muted);margin-top:.2rem;">${a.desc}</div>
+      ${a.unlocked ? '<div style="font-size:.7rem;color:var(--accent);margin-top:.3rem;font-weight:600;">✅ Unlocked!</div>' : ''}
+    </div>
+  `).join('');
+}
+
+function clearProgress() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    localStorage.removeItem('ee-progress');
+    localStorage.removeItem('ee-quiz-score');
+    buildProgressDashboard();
+    buildAchievements();
+  }
+}
+
+function downloadNotes() {
+  const content = `
+UPSC ENVIRONMENT & ECOLOGY — QUICK NOTES
+==========================================
+Generated: ${new Date().toLocaleString()}
+
+1. ECOLOGY BASICS
+-----------------
+- Ecosystem coined by A.G. Tansley (1935)
+- 10% Energy Transfer Law: Lindemann (1942)
+- GPP = NPP + Respiration
+- Ecological Pyramids (Elton, 1927):
+  * Energy Pyramid: Always Upright
+  * Biomass: Inverted in Aquatic
+  * Numbers: Inverted in Parasitic food chain
+- Ecotone → Edge Effect → Higher biodiversity
+
+2. BIODIVERSITY
+---------------
+- 3 Levels: Genetic, Species, Ecosystem
+- Hotspot criteria: ≥1500 endemic plants + ≥70% habitat lost
+- India: 2 hotspots — E. Himalayas + W. Ghats
+- 36 global hotspots; Norman Myers (1988)
+- India: 17 megadiverse countries, 2.4% land, 8.1% species
+- CBD (1992): 3 objectives — Conservation + Sustainable Use + ABS
+- In-situ: National Parks, WL Sanctuaries, Biosphere Reserves
+- Ex-situ: Zoos, Botanical Gardens, Seed Banks
+
+3. CLIMATE SYSTEM
+-----------------
+- GHG GWP: CO₂=1, CH₄=25, N₂O=298, SF₆=23,900
+- Water vapour: Most abundant natural GHG
+- Montreal Protocol (1987): Phases out ODS (CFCs)
+- Paris Agreement (COP21, 2015): 1.5°C target; NDCs
+- India Panchamrit (COP26): Net Zero by 2070
+- IPCC AR6 (2021): "Code Red" — 1.5°C by 2030s
+
+4. ENVIRONMENTAL ISSUES
+-----------------------
+- PM2.5: Most dangerous pollutant
+- BOD high = pollution; DO low = stressed water
+- Acid Rain: pH < 5.6; caused by SO₂ + NOₓ
+- Photochemical smog: NOₓ + VOCs + UV → O₃ + PAN
+- Eutrophication: Excess N + P → algal bloom
+- Biomagnification: Toxins increase up food chain
+
+5. CONSERVATION
+---------------
+- India: 106 NPs, 567 WLS, 18 BRs, 54 Tiger Reserves
+- First NP: Jim Corbett (1936); Largest: Hemis
+- Project Tiger: 1973; 3,167 tigers (2022)
+- Ramsar — India: 75+ sites; First: Chilika + Keoladeo (1981)
+
+6. INTERNATIONAL AGREEMENTS
+----------------------------
+- UNFCCC (1992): Framework; CBDR-RC principle
+- Kyoto (1997): Binding targets; CDM mechanism
+- Paris (2015): 1.5°C; NDCs every 5 years
+- Montreal (1987): Most successful env. treaty
+- CBD (1992): Biodiversity conservation
+
+7. INDIAN LAWS
+--------------
+- Art. 48-A: State duty to protect environment (DPSP)
+- Art. 51-A(g): Citizens' fundamental duty (42nd Amendment)
+- Art. 21: Right to clean environment (judicial interpretation)
+- EPA 1986: Umbrella legislation (post-Bhopal)
+- WPA 1972: Schedule I = highest protection
+- FRA 2006: Tribal forest rights
+
+8. SUSTAINABLE DEVELOPMENT
+---------------------------
+- Brundtland (1987): "Needs of present without compromising future"
+- 3 Pillars: Environmental + Economic + Social
+- 17 SDGs, 169 targets, Agenda 2030
+- India: SDG 7 + SDG 13 strong; SDG 6 + SDG 15 need work
+
+Key Legal Principles:
+- Precautionary Principle
+- Polluter Pays Principle  
+- Absolute Liability (Shriram Gas Case 1986)
+- Public Trust Doctrine
+- Sustainable Development (Art. 21 interpretation)
+`;
+
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'UPSC-Environment-Ecology-Quick-Notes.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Initialize
+buildProgressDashboard();
+buildBookmarks();
+buildAchievements();
+</script>
+</body>
+</html>

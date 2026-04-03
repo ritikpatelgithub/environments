@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ecology Basics | UPSC Environment & Ecology</title>
+<meta name="description" content="Master Ecology Basics for UPSC — Ecosystems, Food Chains, Energy Flow, Ecological Pyramids with diagrams, case studies, and PYQs." />
+<link rel="stylesheet" href="style.css" />
+<style>
+.energy-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin: 1.5rem 0;
+}
+.pyramid-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  border-radius: var(--radius-sm);
+  padding: .6rem 1rem;
+  font-size: .88rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  transition: all var(--transition);
+  cursor: default;
+}
+.pyramid-level:hover { transform: scaleX(1.03); filter: brightness(1.1); }
+.pl-1 { width: 80%; background: linear-gradient(90deg, #166534, #16a34a); }
+.pl-2 { width: 65%; background: linear-gradient(90deg, #0284c7, #0ea5e9); }
+.pl-3 { width: 48%; background: linear-gradient(90deg, #d97706, #f59e0b); }
+.pl-4 { width: 30%; background: linear-gradient(90deg, #b91c1c, #ef4444); }
+.food-web {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+.fw-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .75rem;
+  align-items: center;
+  text-align: center;
+}
+.fw-node {
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: .6rem .4rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: all var(--transition);
+  cursor: default;
+}
+.fw-node:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+.fw-node .fw-icon { font-size: 1.3rem; display: block; margin-bottom: .2rem; }
+.fw-arrows { color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+@media(max-width:600px) { .fw-grid { grid-template-columns: repeat(3,1fr); } }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🌿</div><span>EcoUPSC</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="ecology.html" class="active">Ecology</a>
+        <a href="biodiversity.html">Biodiversity</a>
+        <a href="environmental-issues.html">Issues</a>
+        <a href="climate-system.html">Climate</a>
+        <a href="conservation.html">Conservation</a>
+        <a href="international-agreements.html">Agreements</a>
+        <a href="indian-laws.html">Laws</a>
+        <a href="disaster-management.html">Disaster</a>
+        <a href="sustainable-development.html">SDGs</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="notes.html">Notes</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search-wrap">
+          <button class="nav-search-toggle" id="searchToggle" title="Search">🔍</button>
+          <div class="search-box" id="searchBox">
+            <div class="search-input-wrap"><span>🔍</span><input id="searchInput" type="text" placeholder="Search topics..." autocomplete="off" /></div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a><a href="ecology.html">🌿 Ecology Basics</a>
+    <a href="biodiversity.html">🦋 Biodiversity</a><a href="environmental-issues.html">⚠️ Issues</a>
+    <a href="climate-system.html">🌍 Climate</a><a href="conservation.html">🛡️ Conservation</a>
+    <a href="international-agreements.html">🌐 Agreements</a><a href="indian-laws.html">⚖️ Laws</a>
+    <a href="disaster-management.html">🆘 Disaster</a><a href="sustainable-development.html">♻️ SDGs</a>
+    <a href="quiz.html">📝 Quiz</a><a href="notes.html">📊 Notes</a>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">🌿 Chapter 1</div>
+    <h1>Ecology <span class="gradient-text">Basics</span></h1>
+    <p>Ecosystem structure, food chains, energy flow, and ecological pyramids — the foundation of environmental science.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;">
+      <button class="bookmark-btn" data-bookmark="ecology" data-label="Ecology Basics">🔖 Bookmark</button>
+      <span class="badge badge-green">🟢 Prelims High Weightage</span>
+      <span class="badge badge-sky">📖 ~45 min read</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:3rem;padding-bottom:5rem;">
+  <!-- Tab Navigation -->
+  <div data-tabs>
+    <div class="tabs">
+      <button class="tab active" data-tab="ecosystem">Ecosystem</button>
+      <button class="tab" data-tab="foodchain">Food Chain & Web</button>
+      <button class="tab" data-tab="energy">Energy Flow</button>
+      <button class="tab" data-tab="pyramids">Ecological Pyramids</button>
+      <button class="tab" data-tab="pyq">PYQs</button>
+    </div>
+
+    <!-- ── Ecosystem Tab ── -->
+    <div class="tab-pane active" data-pane="ecosystem">
+      <h3 class="mb-2">🌍 What is an Ecosystem?</h3>
+      <p>An <strong>ecosystem</strong> is a functional unit of nature where living organisms (biotic) interact with the physical environment (abiotic) in a self-sustaining system. The term was coined by <strong>A.G. Tansley (1935)</strong>.</p>
+
+      <div class="mind-map reveal mt-3">
+        <div class="mind-center">🌍 ECOSYSTEM</div>
+        <div class="mind-branches">
+          <span class="mind-branch">🌿 Producers</span>
+          <span class="mind-branch">🐛 Consumers</span>
+          <span class="mind-branch">🍄 Decomposers</span>
+          <span class="mind-branch sky">☀️ Abiotic Factors</span>
+          <span class="mind-branch sky">💧 Water</span>
+          <span class="mind-branch sky">🌡️ Temperature</span>
+          <span class="mind-branch earth">🌱 Autotrophs</span>
+          <span class="mind-branch earth">🦁 Heterotrophs</span>
+          <span class="mind-branch">♻️ Nutrient Cycling</span>
+          <span class="mind-branch">⚡ Energy Flow</span>
+        </div>
+      </div>
+
+      <h4 class="mt-3 mb-2">Structure of an Ecosystem</h4>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h4>🌱 Biotic Components</h4>
+          <ul style="margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem;">
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);font-size:.9rem;"><span style="position:absolute;left:0;color:var(--accent);">→</span><strong>Producers (Autotrophs):</strong> Plants, algae, phytoplankton — fix solar energy via photosynthesis</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);font-size:.9rem;"><span style="position:absolute;left:0;color:var(--accent);">→</span><strong>Consumers (Heterotrophs):</strong> Primary (herbivores), Secondary (carnivores), Tertiary</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);font-size:.9rem;"><span style="position:absolute;left:0;color:var(--accent);">→</span><strong>Decomposers (Saprotrophs):</strong> Bacteria, fungi — break down dead organic matter</li>
+          </ul>
+        </div>
+        <div class="card reveal delay-1">
+          <h4>☀️ Abiotic Components</h4>
+          <ul style="margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem;">
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);font-size:.9rem;"><span style="position:absolute;left:0;color:var(--sky-500);">→</span><strong>Climatic:</strong> Temperature, light, humidity, wind, precipitation</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);font-size:.9rem;"><span style="position:absolute;left:0;color:var(--sky-500);">→</span><strong>Edaphic:</strong> Soil type, pH, nutrients, texture</li>
+            <li style="padding-left:1.2rem;position:relative;color:var(--text-2);font-size:.9rem;"><span style="position:absolute;left:0;color:var(--sky-500);">→</span><strong>Aquatic:</strong> Salinity, dissolved oxygen, turbidity</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="mt-3 mb-2">Types of Ecosystems</h4>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Type</th><th>Subtypes</th><th>Key Features</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Terrestrial</strong></td><td>Forest, Grassland, Desert, Tundra</td><td>Land-based; high biodiversity in forests</td><td>Amazon Rainforest</td></tr>
+            <tr><td><strong>Aquatic</strong></td><td>Freshwater, Marine, Estuarine</td><td>Water-based; covers ~71% of Earth</td><td>Sundarbans (Estuarine)</td></tr>
+            <tr><td><strong>Lentic</strong></td><td>Ponds, Lakes, Swamps</td><td>Still water ecosystems</td><td>Dal Lake</td></tr>
+            <tr><td><strong>Lotic</strong></td><td>Rivers, Streams</td><td>Flowing water; high dissolved oxygen</td><td>Ganga River</td></tr>
+            <tr><td><strong>Man-made</strong></td><td>Crop ecosystem, Aquarium</td><td>Artificial; low self-sustainability</td><td>Paddy fields</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="upsc-note reveal">
+        <div class="upsc-note-label">📌 UPSC Note</div>
+        <p><strong>Ecotone</strong> is the transition zone between two ecosystems (e.g., mangroves between land and sea). It shows the <strong>Edge Effect</strong> — higher species diversity than either adjacent ecosystem. Sundarbans, Chilika Lake, and forest-grassland boundaries are key ecotones for UPSC.</p>
+      </div>
+
+      <div class="key-points reveal">
+        <h4>⚡ Key Points — Ecosystem</h4>
+        <ul>
+          <li>Ecosystem = Biotic + Abiotic in dynamic interaction</li>
+          <li>Term coined by A.G. Tansley, 1935</li>
+          <li>Forest ecosystem has the highest biodiversity</li>
+          <li>Grassland ecosystem: most productive for agriculture</li>
+          <li>Ecotone has higher biodiversity (Edge Effect)</li>
+          <li>Open ecosystem: exchanges matter & energy with outside</li>
+          <li>Closed ecosystem: exchanges only energy (e.g., Earth itself)</li>
+        </ul>
+      </div>
+
+      <div class="case-study reveal">
+        <div class="case-study-header">📁 Case Study: Sundarbans — World's Largest Estuarine Ecosystem</div>
+        <div class="case-study-body">
+          <p>The Sundarbans, spanning India and Bangladesh, is the world's largest mangrove ecosystem (~10,000 km²). It functions as a critical ecotone, supporting Royal Bengal Tiger, Irrawaddy dolphins, and 300+ bird species. It provides ecosystem services worth ₹5,500 crore annually — cyclone protection, carbon sequestration, and fisheries. Listed under Ramsar Convention and UNESCO World Heritage Site.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Food Chain & Web Tab ── -->
+    <div class="tab-pane" data-pane="foodchain">
+      <h3 class="mb-2">🔗 Food Chain</h3>
+      <p>A <strong>food chain</strong> is a linear sequence showing the transfer of energy from one organism to another. It always begins with a <strong>producer</strong> and ends with a <strong>top carnivore</strong>.</p>
+
+      <div class="flowchart reveal">
+        <div class="flow-step green">🌾 Grass (Producer)</div>
+        <div class="flow-arrow">↓ Energy Transfer (10%)</div>
+        <div class="flow-step sky">🐛 Grasshopper (Primary Consumer / Herbivore)</div>
+        <div class="flow-arrow">↓ Energy Transfer (10%)</div>
+        <div class="flow-step">🐸 Frog (Secondary Consumer)</div>
+        <div class="flow-arrow">↓ Energy Transfer (10%)</div>
+        <div class="flow-step earth">🐍 Snake (Tertiary Consumer)</div>
+        <div class="flow-arrow">↓ Energy Transfer (10%)</div>
+        <div class="flow-step" style="border-color:var(--danger);color:var(--danger);background:#fee2e2;">🦅 Eagle (Apex Predator)</div>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card reveal">
+          <h4>🌿 Grazing Food Chain (GFC)</h4>
+          <p style="font-size:.9rem;margin-top:.5rem;">Starts from <strong>living green plants</strong>. Most common and important for energy flow. Begins with photosynthesis.<br><br><em>Examples:</em> Grass → Deer → Tiger; Phytoplankton → Zooplankton → Fish</p>
+          <div class="badge badge-green" style="margin-top:.75rem;">Starts from Producers</div>
+        </div>
+        <div class="card reveal delay-1">
+          <h4>🍄 Detritus Food Chain (DFC)</h4>
+          <p style="font-size:.9rem;margin-top:.5rem;">Starts from <strong>dead organic matter (detritus)</strong>. Involves decomposers and detritivores. More important in forest ecosystems.<br><br><em>Examples:</em> Dead leaves → Earthworm → Frog → Snake</p>
+          <div class="badge badge-earth" style="margin-top:.75rem;">Starts from Dead Organic Matter</div>
+        </div>
+      </div>
+
+      <h4 class="mt-3 mb-2">🕸️ Food Web</h4>
+      <p>A <strong>food web</strong> is an interconnected network of food chains. It is more realistic and stable than a simple food chain. Greater the connectivity, greater the stability of ecosystem.</p>
+      <div class="food-web reveal">
+        <div class="fw-grid">
+          <div class="fw-node"><span class="fw-icon">🌾</span>Grass</div>
+          <div class="fw-arrows">→</div>
+          <div class="fw-node"><span class="fw-icon">🐛</span>Insect</div>
+          <div class="fw-arrows">→</div>
+          <div class="fw-node"><span class="fw-icon">🐸</span>Frog</div>
+          <div class="fw-node"><span class="fw-icon">🌾</span>Seeds</div>
+          <div class="fw-arrows">→</div>
+          <div class="fw-node"><span class="fw-icon">🐭</span>Mouse</div>
+          <div class="fw-arrows">→</div>
+          <div class="fw-node"><span class="fw-icon">🦅</span>Eagle</div>
+          <div class="fw-node"><span class="fw-icon">🌿</span>Shrubs</div>
+          <div class="fw-arrows">→</div>
+          <div class="fw-node"><span class="fw-icon">🦌</span>Deer</div>
+          <div class="fw-arrows">→</div>
+          <div class="fw-node"><span class="fw-icon">🐅</span>Tiger</div>
+        </div>
+      </div>
+
+      <div class="key-points reveal">
+        <h4>⚡ Key Points — Food Chains</h4>
+        <ul>
+          <li>Food chains are usually 3–5 trophic levels (energy limitation)</li>
+          <li>GFC: more important in aquatic ecosystems</li>
+          <li>DFC: more important in terrestrial (forest) ecosystems</li>
+          <li>Food web provides stability — loss of one species doesn't collapse the system</li>
+          <li>Trophic levels: Producer (T1), Herbivore (T2), Carnivore (T3), Apex (T4)</li>
+          <li>Bioaccumulation: toxins increase as you move up trophic levels (biomagnification)</li>
+        </ul>
+      </div>
+
+      <div class="upsc-note reveal">
+        <div class="upsc-note-label">📌 UPSC Exam Tip</div>
+        <p><strong>Biomagnification</strong> (also called Biological magnification or Bioamplification) is the increase in concentration of toxic substances (DDT, mercury) as they move up the food chain. It is different from <strong>bioaccumulation</strong> (accumulation within one organism). UPSC has asked this distinction multiple times.</p>
+      </div>
+    </div>
+
+    <!-- ── Energy Flow Tab ── -->
+    <div class="tab-pane" data-pane="energy">
+      <h3 class="mb-2">⚡ Energy Flow in Ecosystems</h3>
+      <p>Energy flows <strong>unidirectionally</strong> (one-way) through an ecosystem from the sun → producers → consumers. <strong>Only 10% of energy</strong> is transferred from one trophic level to the next (Lindsay's Law / 10% law by Raymond Lindemann, 1942).</p>
+
+      <div class="infographic reveal">
+        <div class="info-card"><div class="info-icon">☀️</div><div class="info-value">100%</div><div class="info-label">Solar Energy Input</div></div>
+        <div class="info-card"><div class="info-icon">🌾</div><div class="info-value">1%</div><div class="info-label">Fixed by Plants</div></div>
+        <div class="info-card"><div class="info-icon">🐛</div><div class="info-value">10%</div><div class="info-label">To Herbivores</div></div>
+        <div class="info-card"><div class="info-icon">🐸</div><div class="info-value">1%</div><div class="info-label">To Carnivores</div></div>
+        <div class="info-card"><div class="info-icon">🔥</div><div class="info-value">90%</div><div class="info-label">Lost as Heat</div></div>
+      </div>
+
+      <h4 class="mt-3 mb-2">Productivity Concepts</h4>
+      <div class="accordion reveal">
+        <div class="accordion-item open">
+          <div class="accordion-header">📗 Gross Primary Productivity (GPP) <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p><strong>Total rate of photosynthesis</strong> including the organic matter used in respiration. GPP is the total carbon fixed by plants from sunlight.</p>
+            <ul><li>Also called Total Assimilation</li><li>Formula: GPP = NPP + Respiration</li><li>Measured in g/m²/year or kcal/m²/year</li></ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">📙 Net Primary Productivity (NPP) <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p><strong>GPP minus respiration losses</strong>. This is the organic matter available for consumers. NPP is what matters for food availability.</p>
+            <ul><li>Formula: NPP = GPP − Respiration</li><li>Tropical rainforests: highest NPP (~2,000 g/m²/yr)</li><li>Desert: lowest NPP (~20 g/m²/yr)</li><li>Open ocean: low NPP but covers vast area</li></ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">📘 Secondary Productivity <span class="acc-icon">▼</span></div>
+          <div class="accordion-body">
+            <p>Rate of formation of new organic matter by <strong>consumers</strong>. Energy assimilated by animals after feeding on plants or other animals.</p>
+            <ul><li>Herbivores have ~10% efficiency</li><li>Carnivores have ~10–20% efficiency</li><li>Secondary productivity < Primary productivity always</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-points reveal">
+        <h4>⚡ Key Points — Energy Flow</h4>
+        <ul>
+          <li>Energy flow is always unidirectional and non-cyclic (unlike nutrients)</li>
+          <li>10% Law by Lindemann (1942) — only 10% transferred per trophic level</li>
+          <li>Two laws govern: 1st law (conservation) and 2nd law (entropy/heat loss)</li>
+          <li>Tropical rainforests have highest NPP; deserts have lowest</li>
+          <li>Estuaries and coral reefs are among the most productive ecosystems</li>
+          <li>Energy cannot be recycled (unlike matter/nutrients)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Ecological Pyramids Tab ── -->
+    <div class="tab-pane" data-pane="pyramids">
+      <h3 class="mb-2">📐 Ecological Pyramids</h3>
+      <p>Ecological pyramids are graphical representations showing the relationship between different trophic levels. Proposed by <strong>Charles Elton (1927)</strong> — hence called Eltonian Pyramids.</p>
+
+      <div class="grid-2 mt-3 mb-3">
+        <div class="card reveal">
+          <h4>🔢 Types of Ecological Pyramids</h4>
+          <ul style="margin-top:.75rem;display:flex;flex-direction:column;gap:.6rem;">
+            <li style="font-size:.9rem;padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">1.</span><strong>Pyramid of Numbers</strong> — Number of organisms at each trophic level</li>
+            <li style="font-size:.9rem;padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">2.</span><strong>Pyramid of Biomass</strong> — Total dry weight (biomass) at each trophic level</li>
+            <li style="font-size:.9rem;padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--accent);">3.</span><strong>Pyramid of Energy</strong> — Total energy at each trophic level</li>
+          </ul>
+        </div>
+        <div class="card reveal delay-1">
+          <h4>✅ Always Upright vs. Inverted</h4>
+          <ul style="margin-top:.75rem;display:flex;flex-direction:column;gap:.6rem;">
+            <li style="font-size:.9rem;padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--green-600);">✅</span><strong>Pyramid of Energy</strong> — Always upright (energy always decreases up)</li>
+            <li style="font-size:.9rem;padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--danger);">⚠️</span><strong>Pyramid of Numbers</strong> — Can be inverted (parasitic food chain: 1 tree → many insects)</li>
+            <li style="font-size:.9rem;padding-left:1.2rem;position:relative;color:var(--text-2);"><span style="position:absolute;left:0;color:var(--danger);">⚠️</span><strong>Pyramid of Biomass</strong> — Inverted in aquatic (phytoplankton < zooplankton biomass at any instant)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="mb-2">Pyramid of Energy (Always Upright)</h4>
+      <div class="energy-pyramid reveal">
+        <div class="pyramid-level pl-4">🦅 Apex Predator — 1 kcal</div>
+        <div class="pyramid-level pl-3">🐍 Secondary Carnivore — 10 kcal</div>
+        <div class="pyramid-level pl-2">🐸 Primary Carnivore — 100 kcal</div>
+        <div class="pyramid-level pl-1">🌾 Producer (Plants) — 10,000 kcal</div>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem;">10% Law: Only 10% energy passes to next trophic level</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Pyramid Type</th><th>Always Upright?</th><th>Can Be Inverted?</th><th>Example of Inversion</th></tr></thead>
+          <tbody>
+            <tr><td>Numbers</td><td>Usually</td><td>✅ Yes</td><td>Tree → Insects → Birds (parasitic)</td></tr>
+            <tr><td>Biomass</td><td>Usually (terrestrial)</td><td>✅ Yes</td><td>Aquatic ecosystems</td></tr>
+            <tr><td>Energy</td><td>✅ Always</td><td>❌ Never</td><td>— (universal law)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="upsc-note reveal">
+        <div class="upsc-note-label">📌 UPSC Note</div>
+        <p>The <strong>Pyramid of Energy is always upright and can never be inverted</strong> — this is the most commonly asked fact. Pyramid of Biomass is inverted in <strong>aquatic ecosystems</strong>. Pyramid of Numbers is inverted in a <strong>parasitic food chain</strong>. Remember these three exceptions!</p>
+      </div>
+    </div>
+
+    <!-- ── PYQ Tab ── -->
+    <div class="tab-pane" data-pane="pyq">
+      <h3 class="mb-3">❓ Previous Year Questions — Ecology Basics</h3>
+      <div class="pyq-box">
+        <h4>📅 UPSC Prelims PYQs</h4>
+        <div class="pyq-item"><span class="pyq-year">2023</span><p>Which one of the following is the correct sequence of energy flow in ecosystems? (a) Sun → Plants → Herbivores → Carnivores → Decomposers</p></div>
+        <div class="pyq-item"><span class="pyq-year">2021</span><p>With reference to "Ecological Pyramid," which of the following pyramid/pyramids can never be inverted? (1) Pyramid of Energy (2) Pyramid of Biomass (3) Pyramid of Numbers</p></div>
+        <div class="pyq-item"><span class="pyq-year">2019</span><p>Which one of the following is the best description of the term "Ecosystem"? (a) A community of organisms interacting with one another and with their physical environment</p></div>
+        <div class="pyq-item"><span class="pyq-year">2018</span><p>Consider the following statements about "Dead zones" : Loss of oxygen turns these areas anoxic, unable to support most marine life. Which of the statements is/are correct?</p></div>
+        <div class="pyq-item"><span class="pyq-year">2016</span><p>The term "Biomagnification" refers to: (a) Increase in the population of organisms at higher trophic levels (b) Increase in the concentration of a pollutant as it moves up the food chain</p></div>
+        <div class="pyq-item"><span class="pyq-year">2014</span><p>Which of the following terms describes "not only the geographical area but also the functional role of the organism in the community"? — Answer: Ecological Niche</p></div>
+        <div class="pyq-item"><span class="pyq-year">2012</span><p>What is "Ecological Footprint"? How is it measured and what does it indicate about sustainability?</p></div>
+        <div class="pyq-item"><span class="pyq-year">2010</span><p>The term "Keystone Species" refers to: A species whose loss would trigger the extinction of other species in an ecosystem.</p></div>
+      </div>
+      <div class="upsc-note reveal">
+        <div class="upsc-note-label">📌 Exam Strategy</div>
+        <p>Ecology questions in UPSC Prelims are mostly <strong>conceptual and factual</strong>. Focus on: (1) Definitions — Ecotone, Edge Effect, Niche, Keystone Species (2) Energy flow law — 10% (3) Which pyramid can/cannot be inverted (4) Difference between GFC and DFC. These 4 areas cover ~70% of ecology PYQs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:.5rem;"><a href="index.html" class="nav-logo" style="font-size:.9rem;"><div class="logo-icon" style="width:28px;height:28px;font-size:.8rem;">🌿</div><span>EcoUPSC</span></a></div>
+      <div style="display:flex;gap:1rem;">
+        <a href="biodiversity.html" class="btn btn-primary btn-sm">Next: Biodiversity →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

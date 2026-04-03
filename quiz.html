@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MCQ Quiz | UPSC Environment & Ecology</title>
+<meta name="description" content="Test your Environment & Ecology knowledge with 50+ UPSC-style MCQs with explanations." />
+<link rel="stylesheet" href="style.css" />
+<style>
+.quiz-header-bar {
+  background: linear-gradient(135deg, var(--green-700), var(--green-600));
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.quiz-stat { text-align: center; }
+.quiz-stat-val { font-size: 1.5rem; font-weight: 800; font-family: var(--font-head); line-height: 1; }
+.quiz-stat-label { font-size: .75rem; opacity: .8; margin-top: .2rem; }
+.quiz-progress-bar { height: 6px; background: rgba(255,255,255,.2); border-radius: 99px; overflow: hidden; margin-bottom: 1rem; }
+.quiz-progress-fill { height: 100%; background: #fff; border-radius: 99px; transition: width .4s ease; }
+.result-box {
+  background: linear-gradient(135deg, var(--green-50), var(--sky-100));
+  border: 2px solid var(--green-400);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  text-align: center;
+  display: none;
+}
+[data-theme="dark"] .result-box { background: linear-gradient(135deg, rgba(22,163,74,.08), rgba(14,165,233,.08)); }
+.result-box.show { display: block; }
+.result-score { font-size: 4rem; font-weight: 800; color: var(--accent); font-family: var(--font-head); line-height: 1; }
+.result-msg { font-size: 1.1rem; color: var(--text-2); margin: 1rem 0; }
+.filter-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter-tab {
+  padding: .4rem 1rem;
+  border-radius: 99px;
+  font-size: .82rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: all var(--transition);
+  font-family: var(--font-main);
+}
+.filter-tab.active { background: var(--green-100); border-color: var(--accent); color: var(--accent); }
+.quiz-controls { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🌿</div><span>EcoUPSC</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="ecology.html">Ecology</a><a href="biodiversity.html">Biodiversity</a>
+        <a href="environmental-issues.html">Issues</a><a href="climate-system.html">Climate</a>
+        <a href="conservation.html">Conservation</a><a href="international-agreements.html">Agreements</a>
+        <a href="indian-laws.html">Laws</a><a href="disaster-management.html">Disaster</a>
+        <a href="sustainable-development.html">SDGs</a><a href="quiz.html" class="active">Quiz</a><a href="notes.html">Notes</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search-wrap"><button class="nav-search-toggle" id="searchToggle">🔍</button>
+          <div class="search-box" id="searchBox"><div class="search-input-wrap"><span>🔍</span><input id="searchInput" type="text" placeholder="Search..." autocomplete="off" /></div><div class="search-results" id="searchResults"></div></div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a><a href="quiz.html">📝 Quiz</a><a href="notes.html">📊 Notes</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">📝 Practice</div>
+    <h1>UPSC Environment <span class="gradient-text">Quiz</span></h1>
+    <p>50+ MCQs based on previous year UPSC questions. Instant feedback with detailed explanations.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top:2rem;padding-bottom:5rem;">
+  <!-- Stats Bar -->
+  <div class="quiz-header-bar" id="quizHeaderBar">
+    <div class="quiz-stat"><div class="quiz-stat-val" id="qTotal">50</div><div class="quiz-stat-label">Total Questions</div></div>
+    <div class="quiz-stat"><div class="quiz-stat-val" id="qAnswered">0</div><div class="quiz-stat-label">Answered</div></div>
+    <div class="quiz-stat"><div class="quiz-stat-val" id="qCorrect">0</div><div class="quiz-stat-label">Correct</div></div>
+    <div class="quiz-stat"><div class="quiz-stat-val" id="qWrong">0</div><div class="quiz-stat-label">Wrong</div></div>
+    <div class="quiz-stat"><div class="quiz-stat-val" id="qScore">0%</div><div class="quiz-stat-label">Score</div></div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all">All Topics</button>
+    <button class="filter-tab" data-filter="ecology">Ecology</button>
+    <button class="filter-tab" data-filter="biodiversity">Biodiversity</button>
+    <button class="filter-tab" data-filter="pollution">Pollution</button>
+    <button class="filter-tab" data-filter="climate">Climate</button>
+    <button class="filter-tab" data-filter="conservation">Conservation</button>
+    <button class="filter-tab" data-filter="agreements">Agreements</button>
+    <button class="filter-tab" data-filter="laws">Laws</button>
+    <button class="filter-tab" data-filter="sdg">SDGs</button>
+  </div>
+
+  <!-- Result Box -->
+  <div class="result-box" id="resultBox">
+    <div style="font-size:3rem;margin-bottom:.5rem;">🎉</div>
+    <div class="result-score" id="finalScore">0/0</div>
+    <div class="result-msg" id="resultMsg">Loading...</div>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="btn btn-primary" onclick="resetQuiz()">🔄 Try Again</button>
+      <a href="notes.html" class="btn btn-secondary">📊 View Progress</a>
+    </div>
+  </div>
+
+  <!-- Quiz Container -->
+  <div id="quizContainer"></div>
+
+  <div class="quiz-controls">
+    <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">✅ Submit All Answers</button>
+    <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Reset Quiz</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <a href="index.html" class="nav-logo" style="font-size:.9rem;"><div class="logo-icon" style="width:28px;height:28px;font-size:.8rem;">🌿</div><span>EcoUPSC</span></a>
+      <div style="display:flex;gap:1rem;">
+        <a href="sustainable-development.html" class="btn btn-secondary btn-sm">← SDGs</a>
+        <a href="notes.html" class="btn btn-primary btn-sm">Notes & Progress →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop">↑</button>
+<script src="script.js"></script>
+<script>
+const quizData = [
+  { q: "An ecosystem is a functional unit of nature. The term 'ecosystem' was coined by:", options: ["Charles Darwin", "A.G. Tansley", "Ernst Haeckel", "Eugene Odum"], ans: 1, exp: "A.G. Tansley coined the term 'ecosystem' in 1935 in a paper published in Ecology journal.", topic: "ecology" },
+  { q: "The 10% law of energy transfer in ecosystems was given by:", options: ["Charles Elton", "Raymond Lindemann", "Eugene Odum", "Ernst Haeckel"], ans: 1, exp: "Raymond Lindemann proposed the 10% Law in 1942, stating only ~10% of energy is transferred from one trophic level to the next.", topic: "ecology" },
+  { q: "Which ecological pyramid is always upright and can never be inverted?", options: ["Pyramid of Numbers", "Pyramid of Biomass", "Pyramid of Energy", "All of the above"], ans: 2, exp: "Pyramid of Energy is always upright because energy always decreases as you move up trophic levels due to the 2nd law of thermodynamics.", topic: "ecology" },
+  { q: "The zone of transition between two ecosystems is called:", options: ["Ecotype", "Ecotone", "Biome", "Niche"], ans: 1, exp: "Ecotone is the transition zone between two adjacent ecosystems. Ecotones show 'Edge Effect' — higher species diversity than either adjacent ecosystem.", topic: "ecology" },
+  { q: "Which of the following is not a greenhouse gas?", options: ["CO₂", "CH₄", "N₂O", "O₂"], ans: 3, exp: "O₂ (oxygen) is NOT a greenhouse gas. Greenhouse gases include CO₂, CH₄, N₂O, water vapour, HFCs, PFCs, SF₆, and tropospheric ozone.", topic: "climate" },
+  { q: "The term 'Biodiversity' was popularized by:", options: ["Norman Myers", "E.O. Wilson", "Charles Darwin", "A.G. Tansley"], ans: 1, exp: "E.O. Wilson popularized the term 'biodiversity' in 1985. Norman Myers identified the concept of biodiversity hotspots in 1988.", topic: "biodiversity" },
+  { q: "Which criteria must a region satisfy to be declared a Biodiversity Hotspot?", options: ["≥500 endemic plant species and lost 50% vegetation", "≥1500 endemic vascular plants and lost ≥70% original habitat", "≥1000 endemic animal species", "≥200 threatened species"], ans: 1, exp: "A hotspot must have ≥1,500 endemic vascular plant species AND have lost ≥70% of its original primary vegetation (Norman Myers' criteria).", topic: "biodiversity" },
+  { q: "India has how many Biodiversity Hotspots?", options: ["1", "2", "3", "4"], ans: 1, exp: "India has 2 biodiversity hotspots: (1) Eastern Himalayas and (2) Western Ghats. Both are globally significant.", topic: "biodiversity" },
+  { q: "Conservation of species in their natural habitat is called:", options: ["Ex-situ conservation", "In-situ conservation", "Cryopreservation", "Captive breeding"], ans: 1, exp: "In-situ conservation is conservation in the natural habitat. Examples: National Parks, Wildlife Sanctuaries, Biosphere Reserves. Ex-situ is outside natural habitat.", topic: "biodiversity" },
+  { q: "The Montreal Protocol (1987) deals with:", options: ["Climate change", "Marine pollution", "Ozone depleting substances", "Hazardous waste trade"], ans: 2, exp: "Montreal Protocol phases out Ozone Depleting Substances (ODS) like CFCs. It is considered the most successful environmental treaty, achieving near-universal ratification.", topic: "agreements" },
+  { q: "Photochemical smog is formed by reaction of:", options: ["SO₂ and water vapour", "NOₓ and VOCs in presence of sunlight", "CO and particulate matter", "CO₂ and methane"], ans: 1, exp: "Photochemical (LA) smog forms when NOₓ and Volatile Organic Compounds react under UV sunlight, producing ozone and PAN (Peroxy Acetyl Nitrate).", topic: "pollution" },
+  { q: "Blue Baby Syndrome (Methemoglobinemia) is caused by excess:", options: ["Fluorides in water", "Nitrates in drinking water", "Lead in food", "Mercury in water"], ans: 1, exp: "Blue Baby Syndrome is caused by excess nitrates in drinking water. Bacteria convert nitrates to nitrites which bind to hemoglobin, reducing oxygen-carrying capacity.", topic: "pollution" },
+  { q: "The Paris Agreement was adopted at:", options: ["COP18 in Doha", "COP20 in Lima", "COP21 in Paris", "COP22 in Marrakech"], ans: 2, exp: "Paris Agreement was adopted at COP21 held in Paris, France in December 2015. It entered into force on November 4, 2016.", topic: "agreements" },
+  { q: "India's target for Net Zero emissions as per Paris Agreement NDC is:", options: ["2050", "2060", "2070", "2080"], ans: 2, exp: "India committed to achieve Net Zero emissions by 2070 at COP26 (Glasgow, 2021) as part of its 'Panchamrit' climate goals.", topic: "climate" },
+  { q: "The first National Park of India is:", options: ["Kaziranga NP", "Gir NP", "Jim Corbett NP", "Ranthambore NP"], ans: 2, exp: "Jim Corbett National Park (Uttarakhand) is India's oldest, established in 1936 as Hailey National Park. It was also the first Tiger Reserve under Project Tiger (1973).", topic: "conservation" },
+  { q: "Which Article of the Indian Constitution makes it a Fundamental Duty of citizens to protect the environment?", options: ["Article 48-A", "Article 51-A(g)", "Article 21", "Article 39-A"], ans: 1, exp: "Article 51-A(g) is the Fundamental Duty that states citizens must protect and improve the natural environment. Article 48-A is a DPSP for state to protect environment.", topic: "laws" },
+  { q: "The Kyoto Protocol's Clean Development Mechanism (CDM) allows:", options: ["Developing countries to trade emission credits among themselves", "Developed countries to earn credits by funding emission reduction in developing countries", "Countries to buy forest credits", "All countries to set emission targets voluntarily"], ans: 1, exp: "CDM allows Annex I (developed) countries to earn Certified Emission Reductions (CERs) by funding emission reduction projects in non-Annex I (developing) countries like India.", topic: "agreements" },
+  { q: "Biomagnification refers to:", options: ["Increase in population of species at higher trophic levels", "Increase in concentration of pollutants as they move up the food chain", "Growth in biomass production", "Increase in biodiversity"], ans: 1, exp: "Biomagnification is the progressive increase in concentration of toxic substances (like DDT, mercury) as you move up the food chain. Different from bioaccumulation (within one organism).", topic: "ecology" },
+  { q: "Which is the largest Biosphere Reserve in India?", options: ["Nilgiri", "Gulf of Mannar", "Nanda Devi", "Sundarbans"], ans: 1, exp: "Gulf of Mannar (10,500 km²) is the largest Biosphere Reserve in India. Sundarbans is the largest Ramsar site. Nilgiri was India's first UNESCO-recognized Biosphere Reserve.", topic: "conservation" },
+  { q: "Acid rain is caused primarily by emissions of:", options: ["CO₂ and CH₄", "SO₂ and NOₓ", "O₃ and CFCs", "CO and particulates"], ans: 1, exp: "Acid rain is primarily caused by SO₂ and NOₓ which react with water vapour to form H₂SO₄ and HNO₃. Normal rain pH is 5.6; acid rain has pH below 5.6.", topic: "pollution" },
+  { q: "Project Tiger was launched in:", options: ["1970", "1972", "1973", "1975"], ans: 2, exp: "Project Tiger was launched on April 1, 1973 by PM Indira Gandhi. Jim Corbett NP was the first Tiger Reserve. India now has 54 Tiger Reserves with 3,167 tigers (2022).", topic: "conservation" },
+  { q: "The Sendai Framework for Disaster Risk Reduction (2015-2030) replaced:", options: ["Yokohama Strategy", "Hyogo Framework", "Rio+20 Framework", "Paris Protocol"], ans: 1, exp: "Sendai Framework (2015-2030) replaced the Hyogo Framework for Action (2005-2015). It has 4 priorities and 7 global targets for disaster risk reduction.", topic: "laws" },
+  { q: "Sustainable Development was defined by the Brundtland Commission in:", options: ["1972", "1980", "1987", "1992"], ans: 2, exp: "'Our Common Future' (Brundtland Report) in 1987 defined: 'Development that meets needs of present without compromising ability of future generations to meet their own needs.'", topic: "sdg" },
+  { q: "The Ramsar Convention (1971) deals with:", options: ["Marine pollution", "Wetland conservation", "Desertification", "Ozone protection"], ans: 1, exp: "Ramsar Convention is an international treaty for conservation of wetlands. Named after Ramsar, Iran. India has 75+ Ramsar sites including Chilika Lake and Keoladeo Ghana (designated in 1981).", topic: "agreements" },
+  { q: "Which gas has the highest Global Warming Potential (GWP)?", options: ["CO₂ (Carbon Dioxide)", "CH₄ (Methane)", "N₂O (Nitrous Oxide)", "SF₆ (Sulphur Hexafluoride)"], ans: 3, exp: "SF₆ has the highest GWP at 23,900 times that of CO₂ over 100 years. CO₂ is the reference gas (GWP=1), CH₄=25, N₂O=298.", topic: "climate" },
+  { q: "The National Green Tribunal (NGT) was established in:", options: ["2005", "2008", "2010", "2012"], ans: 2, exp: "NGT was established under the National Green Tribunal Act, 2010. It is a specialized judicial body with 5 benches (Principal in Delhi). Cases must be filed within 6 months.", topic: "laws" },
+  { q: "Which of the following is an ex-situ conservation method?", options: ["National Park", "Wildlife Sanctuary", "Botanical Garden", "Biosphere Reserve"], ans: 2, exp: "Botanical Garden is an ex-situ conservation method — conservation outside natural habitat. National Parks, Wildlife Sanctuaries, and Biosphere Reserves are in-situ conservation methods.", topic: "biodiversity" },
+  { q: "The term 'Panchamrit' refers to India's climate commitments made at:", options: ["COP21, Paris", "COP24, Katowice", "COP26, Glasgow", "COP27, Sharm el-Sheikh"], ans: 2, exp: "PM Modi announced India's 5 climate commitments (Panchamrit) at COP26 (Glasgow, 2021): 500GW RE, 50% non-fossil energy, 1 billion tonne CO₂ reduction, 45% emission intensity cut, Net Zero 2070.", topic: "sdg" },
+  { q: "The 'Edge Effect' in ecology refers to:", options: ["Effect of habitat edges on species distribution", "Increased species diversity in ecotones", "Effect of pollution on forest edges", "Boundary effect in population dynamics"], ans: 1, exp: "Edge Effect refers to greater species diversity and more complex communities found in ecotones (transition zones) than in either of the adjacent ecosystems.", topic: "ecology" },
+  { q: "Which seismic zone in India has the highest earthquake risk?", options: ["Zone II", "Zone III", "Zone IV", "Zone V"], ans: 3, exp: "Zone V is India's most hazardous seismic zone covering Kashmir, NE India, Himachal Pradesh (above 8000m), and Andaman Islands. MSK intensity IX and above.", topic: "laws" },
+  { q: "The Convention on Biological Diversity (CBD, 1992) has how many objectives?", options: ["1", "2", "3", "4"], ans: 2, exp: "CBD has 3 objectives: (1) Conservation of biological diversity, (2) Sustainable use of its components, (3) Fair and equitable sharing of benefits from use of genetic resources.", topic: "biodiversity" },
+  { q: "CITES regulates:", options: ["Climate change", "International trade in wildlife", "Marine pollution", "Desertification"], ans: 1, exp: "CITES (Convention on International Trade in Endangered Species) regulates international trade in wild animals and plants through its 3 Appendices system.", topic: "agreements" },
+  { q: "The Chipko Movement (1973) was related to:", options: ["Land rights", "Water conservation", "Protection of trees from felling", "Anti-pollution"], ans: 2, exp: "Chipko Movement (1973) in Uttarakhand — villagers hugged trees to prevent commercial felling. Led by Sunderlal Bahuguna and Gaura Devi. Resulted in 15-year ban on green felling above 1000m.", topic: "conservation" },
+  { q: "Which of the following is NOT a Ramsar site in India?", options: ["Chilika Lake", "Loktak Lake", "Nanda Devi", "Wular Lake"], ans: 2, exp: "Nanda Devi is a Biosphere Reserve and UNESCO World Heritage Site, but not a Ramsar site. Chilika, Loktak, and Wular are all designated Ramsar sites.", topic: "conservation" },
+  { q: "The Kigali Amendment (2016) to the Montreal Protocol addresses:", options: ["CFCs", "HCFCs", "HFCs", "Halons"], ans: 2, exp: "Kigali Amendment (2016) phases down HFCs (Hydrofluorocarbons) — which replaced CFCs but are powerful greenhouse gases. India ratified Kigali Amendment in 2021.", topic: "agreements" },
+  { q: "Eutrophication in water bodies is primarily caused by excess of:", options: ["Carbon and Sulphur", "Nitrogen and Phosphorus", "Iron and Manganese", "Heavy Metals"], ans: 1, exp: "Eutrophication is caused by excess Nitrogen (N) and Phosphorus (P) — mainly from agricultural fertilizers and sewage — causing algal blooms, oxygen depletion, and fish kills.", topic: "pollution" },
+  { q: "The Environment Protection Act (EPA) was enacted in:", options: ["1972", "1980", "1986", "1991"], ans: 2, exp: "EPA was enacted in 1986, following the Bhopal Gas Tragedy (1984). It is an umbrella legislation empowering the Central Government to take measures to protect environment.", topic: "laws" },
+  { q: "India's National Biodiversity Authority (NBA) is headquartered at:", options: ["New Delhi", "Mumbai", "Chennai", "Bangalore"], ans: 2, exp: "NBA is headquartered in Chennai (Tamil Nadu). It is a statutory autonomous body under the Biological Diversity Act 2002, implementing the Convention on Biological Diversity.", topic: "laws" },
+  { q: "Which Indian ecosystem has the highest Net Primary Productivity (NPP)?", options: ["Desert", "Grassland", "Tropical Rainforest", "Tundra"], ans: 2, exp: "Tropical Rainforests have the highest NPP (~2,000 g/m²/yr). Deserts have lowest NPP (~20 g/m²/yr). This is why Amazon destruction is so ecologically devastating.", topic: "ecology" },
+  { q: "The IPCC was established in:", options: ["1979", "1985", "1988", "1992"], ans: 2, exp: "IPCC (Intergovernmental Panel on Climate Change) was established in 1988 jointly by UNEP and WMO. It won the Nobel Peace Prize in 2007 (shared with Al Gore).", topic: "climate" },
+  { q: "Minamata disease is caused by:", options: ["Cadmium poisoning", "Mercury poisoning", "Lead poisoning", "Arsenic poisoning"], ans: 1, exp: "Minamata disease (Japan, 1956) was caused by mercury poisoning from industrial wastewater discharged into Minamata Bay. Gave rise to the Minamata Convention (2013) on mercury.", topic: "pollution" },
+  { q: "The Nilgiri Biosphere Reserve was the first Indian biosphere reserve recognized by:", options: ["IUCN", "UNESCO", "UNEP", "WWF"], ans: 1, exp: "Nilgiri Biosphere Reserve was the first Indian UNESCO-recognized Biosphere Reserve (2000). It spans TN, Kerala, and Karnataka and protects critically endangered lion-tailed macaque.", topic: "conservation" },
+  { q: "The UNFCCC principle of 'CBDR-RC' stands for:", options: ["Carbon Balance and Development Rights", "Common But Differentiated Responsibilities and Respective Capabilities", "Climate Based Development and Resource Conservation", "None of the above"], ans: 1, exp: "CBDR-RC = Common But Differentiated Responsibilities and Respective Capabilities. Key equity principle recognizing that developed countries bear greater historical responsibility for climate change.", topic: "agreements" },
+  { q: "Forest rights of tribal communities in India are protected under:", options: ["Forest Conservation Act 1980", "Wildlife Protection Act 1972", "Forest Rights Act 2006", "Indian Forest Act 1927"], ans: 2, exp: "Forest Rights Act (FRA) 2006 recognizes rights of Scheduled Tribes and Other Traditional Forest Dwellers over forest land. Corrects 'historical injustice.' Gram Sabha plays key role.", topic: "laws" },
+  { q: "The 17 Sustainable Development Goals were adopted in:", options: ["2012 (Rio+20)", "2013", "2015", "2016"], ans: 2, exp: "17 SDGs with 169 targets were adopted at the UN General Assembly in September 2015 as part of Agenda 2030. They replaced the 8 Millennium Development Goals (MDGs).", topic: "sdg" },
+  { q: "One Carbon Credit equals:", options: ["1 kg of CO₂ equivalent", "1 tonne of CO₂ equivalent", "100 kg of CO₂ equivalent", "10 tonnes of CO₂ equivalent"], ans: 1, exp: "One carbon credit represents the reduction of one metric tonne (1,000 kg) of CO₂ equivalent. The global carbon market is worth $900 billion+ (2023).", topic: "climate" },
+  { q: "Sacred Groves protected by communities are known by which name in Rajasthan?", options: ["Dev Vans", "Orans", "Sarnas", "Devarakadus"], ans: 1, exp: "In Rajasthan, sacred groves are called 'Orans'. They are called: Dev Vans (HP), Sarnas (Jharkhand), Devarakadus (Karnataka). They represent the oldest form of in-situ conservation.", topic: "biodiversity" },
+  { q: "The International Solar Alliance (ISA) was launched in:", options: ["2014", "2015", "2016", "2018"], ans: 1, exp: "ISA was launched by PM Modi and French President Hollande at COP21 in Paris (2015). It is headquartered in Gurugram, India. 120+ countries are members.", topic: "sdg" },
+  { q: "Which seismic event prompted India to enact the Disaster Management Act 2005?", options: ["Latur Earthquake 1993", "Bhuj Earthquake 2001", "Indian Ocean Tsunami 2004", "Both B and C"], ans: 3, exp: "Both the Bhuj Earthquake (2001, 20,000 deaths) and Indian Ocean Tsunami (2004, 15,000 Indian deaths) were catalysts for India's Disaster Management Act 2005.", topic: "laws" },
+  { q: "Kaziranga National Park in Assam is famous for:", options: ["Bengal Tiger only", "One-horned Rhinoceros", "Asian Elephant", "Gangetic Dolphin"], ans: 1, exp: "Kaziranga houses 2/3 of world's one-horned rhinoceros (~2,600 rhinos). It also has the highest tiger density in India. UNESCO World Heritage Site since 1985.", topic: "conservation" },
+];
+
+let filteredData = [...quizData];
+let answered = {};
+let correct = 0;
+let wrong = 0;
+
+function renderQuiz(data) {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = data.map((q, i) => `
+    <div class="quiz-q reveal" id="q${i}" data-topic="${q.topic}">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;">
+        <h4>Q${i+1}. ${q.q}</h4>
+        <span class="badge badge-green" style="flex-shrink:0;">${q.topic}</span>
+      </div>
+      <div class="quiz-options">
+        ${q.options.map((opt, j) => `
+          <button class="quiz-option" onclick="selectOption(${i}, ${j})" id="q${i}o${j}">${String.fromCharCode(65+j)}. ${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="exp${i}">
+        💡 <strong>Explanation:</strong> ${q.exp}
+      </div>
+    </div>
+  `).join('');
+  // Re-run reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 50);
+  });
+  document.getElementById('qTotal').textContent = data.length;
+}
+
+function selectOption(qIdx, optIdx) {
+  if (answered[qIdx] !== undefined) return; // already answered
+  answered[qIdx] = optIdx;
+  const q = filteredData[qIdx];
+  const correct_ans = q.ans;
+  // Highlight
+  for (let j = 0; j < q.options.length; j++) {
+    const btn = document.getElementById(`q${qIdx}o${j}`);
+    if (j === correct_ans) btn.classList.add('correct');
+    else if (j === optIdx) btn.classList.add('wrong');
+    btn.disabled = true;
+  }
+  // Show explanation
+  document.getElementById(`exp${qIdx}`).classList.add('show');
+  // Update stats
+  if (optIdx === correct_ans) correct++;
+  else wrong++;
+  updateStats();
+}
+
+function updateStats() {
+  const total = Object.keys(answered).length;
+  document.getElementById('qAnswered').textContent = total;
+  document.getElementById('qCorrect').textContent = correct;
+  document.getElementById('qWrong').textContent = wrong;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('qScore').textContent = pct + '%';
+}
+
+function submitQuiz() {
+  const total = filteredData.length;
+  const ans = Object.keys(answered).length;
+  if (ans === 0) { alert('Please answer at least one question!'); return; }
+  // Answer all unanswered (mark as skipped)
+  filteredData.forEach((q, i) => {
+    if (answered[i] === undefined) {
+      // show correct answer
+      const btn = document.getElementById(`q${i}o${q.ans}`);
+      if (btn) btn.classList.add('correct');
+      document.getElementById(`exp${i}`).classList.add('show');
+    }
+  });
+  const pct = Math.round((correct / ans) * 100);
+  document.getElementById('finalScore').textContent = `${correct}/${ans}`;
+  let msg = '';
+  if (pct >= 80) msg = '🌟 Excellent! You\'re well-prepared for UPSC!';
+  else if (pct >= 60) msg = '👍 Good effort! Review the explanations for weak areas.';
+  else if (pct >= 40) msg = '📚 Needs more practice. Go back to concept notes.';
+  else msg = '🔄 Keep studying! UPSC requires consistent effort. You can do it!';
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('submitBtn').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Save to progress
+  localStorage.setItem('ee-quiz-score', JSON.stringify({ score: correct, total: ans, pct, date: new Date().toISOString() }));
+}
+
+function resetQuiz() {
+  answered = {};
+  correct = 0;
+  wrong = 0;
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('submitBtn').style.display = '';
+  updateStats();
+  renderQuiz(filteredData);
+}
+
+// Filter tabs
+document.querySelectorAll('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    filteredData = filter === 'all' ? [...quizData] : quizData.filter(q => q.topic === filter);
+    resetQuiz();
+  });
+});
+
+renderQuiz(filteredData);
+</script>
+</body>
+</html>

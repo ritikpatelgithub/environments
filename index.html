@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Environment & Ecology UPSC | Master Ecology for Civil Services</title>
+<meta name="description" content="Master Environment & Ecology for UPSC with diagrams, case studies, previous year questions, and interactive quizzes. Your premium learning platform." />
+<link rel="stylesheet" href="style.css" />
+<style>
+/* ── HOME-SPECIFIC STYLES ── */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #f0fdf4 0%, #e0f2fe 40%, #fef3c7 100%);
+}
+[data-theme="dark"] .hero-section {
+  background: linear-gradient(160deg, #071209 0%, #070e14 40%, #0d0b04 100%);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .35;
+}
+.blob-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #4ade80, #22c55e);
+  top: -150px; left: -150px;
+}
+.blob-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #38bdf8, #0ea5e9);
+  bottom: -100px; right: -100px;
+}
+.blob-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #fde68a, #f59e0b);
+  top: 50%; right: 20%;
+  transform: translateY(-50%);
+}
+[data-theme="dark"] .hero-blob { opacity: .15; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 6rem 0 4rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-left {}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(22,163,74,.12);
+  border: 1px solid rgba(22,163,74,.25);
+  color: var(--green-700);
+  padding: .4rem 1rem;
+  border-radius: 99px;
+  font-size: .8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+[data-theme="dark"] .hero-badge { color: var(--green-400); border-color: rgba(74,222,128,.25); }
+.hero-badge::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--green-500);
+  border-radius: 50%;
+  animation: pulse-ring 2s infinite;
+}
+.hero-h1 { margin-bottom: 1.25rem; }
+.hero-h1 span { display: block; }
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-bottom: 2rem;
+  line-height: 1.75;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 2.5rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.hero-stat-item { }
+.hero-stat-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-family: var(--font-head);
+  line-height: 1;
+}
+.hero-stat-label { font-size: .78rem; color: var(--text-muted); margin-top: .2rem; }
+/* Hero Visual */
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.hero-visual {
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+}
+.ecosystem-diagram {
+  background: rgba(255,255,255,.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 2;
+}
+[data-theme="dark"] .ecosystem-diagram {
+  background: rgba(17,36,22,.8);
+  border-color: rgba(74,222,128,.2);
+}
+.eco-title {
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 1.25rem;
+}
+.eco-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+.eco-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: .6rem .9rem;
+  min-width: 70px;
+  transition: all var(--transition);
+  cursor: default;
+}
+.eco-node:hover {
+  border-color: var(--accent);
+  transform: scale(1.05);
+  background: var(--green-50);
+}
+.eco-node .icon { font-size: 1.4rem; }
+.eco-node .lbl { font-size: .68rem; font-weight: 600; color: var(--text-muted); text-align: center; }
+.eco-arrow { color: var(--accent); font-weight: 700; }
+.eco-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+.eco-info-item {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: .6rem .8rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.floating-badge {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .6rem 1rem;
+  box-shadow: var(--shadow);
+  font-size: .8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--text-2);
+  animation: float 4s ease-in-out infinite;
+  z-index: 3;
+}
+.fb-1 { top: -1rem; right: -1rem; animation-delay: 0s; }
+.fb-2 { bottom: 0; left: -1rem; animation-delay: 1.5s; }
+[data-theme="dark"] .floating-badge { background: var(--surface-2); }
+
+/* ── Feature Cards ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  transition: all var(--transition);
+}
+.feat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.feat-icon {
+  width: 56px; height: 56px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto .75rem;
+}
+.feat-card h4 { font-size: .95rem; margin-bottom: .4rem; }
+.feat-card p  { font-size: .82rem; color: var(--text-muted); }
+
+/* ── Topic Grid ── */
+.topic-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.tl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.tl-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--tl-color, var(--accent));
+  transform: scaleY(0);
+  transition: transform var(--transition);
+}
+.tl-card:hover::before { transform: scaleY(1); }
+.tl-card:hover { transform: translateX(5px); box-shadow: var(--shadow); color: inherit; }
+.tl-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: var(--tl-bg, var(--green-100));
+}
+.tl-text h4 { font-size: .92rem; margin-bottom: .15rem; }
+.tl-text p  { font-size: .78rem; color: var(--text-muted); }
+.tl-arrow { margin-left: auto; color: var(--text-muted); font-size: .85rem; transition: transform var(--transition); }
+.tl-card:hover .tl-arrow { transform: translateX(4px); color: var(--accent); }
+
+/* ── Stats Section ── */
+.stats-section {
+  background: linear-gradient(135deg, var(--green-700), var(--green-800));
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,.06), transparent 70%);
+  top: -100px; right: -100px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  text-align: center;
+}
+.stat-item {}
+.stat-val {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  font-family: var(--font-head);
+  line-height: 1;
+}
+.stat-prefix, .stat-suffix {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.7);
+}
+.stat-label {
+  font-size: .85rem;
+  color: rgba(255,255,255,.65);
+  margin-top: .5rem;
+}
+
+/* ── Progress Dashboard Preview ── */
+.progress-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+.pp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.pp-score {
+  text-align: center;
+  background: linear-gradient(135deg, var(--green-50), var(--sky-100));
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+[data-theme="dark"] .pp-score {
+  background: linear-gradient(135deg, rgba(22,163,74,.08), rgba(14,165,233,.08));
+}
+.pp-score-val {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-family: var(--font-head);
+  line-height: 1;
+}
+.pp-score-label { font-size: .85rem; color: var(--text-muted); margin-top: .3rem; }
+.pp-topics { display: flex; flex-direction: column; gap: .75rem; }
+
+/* ── Testimonials / Quote ── */
+.quote-section {
+  background: linear-gradient(135deg, var(--bg-alt), var(--sky-100));
+  padding: 4rem 0;
+}
+[data-theme="dark"] .quote-section {
+  background: linear-gradient(135deg, var(--bg-alt), rgba(14,165,233,.05));
+}
+.quote-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+.quote-icon { font-size: 2.5rem; margin-bottom: .75rem; }
+.quote-text {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-2);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+.quote-author { font-weight: 700; color: var(--accent); font-size: .9rem; }
+
+/* ── CTA Section ── */
+.cta-section {
+  padding: 5rem 0;
+  text-align: center;
+  background: var(--bg-alt);
+}
+.cta-card {
+  background: linear-gradient(135deg, var(--green-700), var(--green-600), var(--sky-600));
+  border-radius: var(--radius-xl);
+  padding: 3.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,.12), transparent);
+  top: -100px; right: -50px;
+}
+.cta-card h2 { color: #fff; margin-bottom: .75rem; }
+.cta-card p  { color: rgba(255,255,255,.8); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+.btn-white {
+  background: #fff;
+  color: var(--green-700);
+  box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); color: var(--green-800); }
+
+@media(max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 0 3rem; }
+  .hero-right { display: none; }
+  .hero-h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+}
+@media(max-width: 600px) {
+  .hero-stats { gap: 1.25rem; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🌿</div>
+        <span>EcoUPSC</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="ecology.html">Ecology</a>
+        <a href="biodiversity.html">Biodiversity</a>
+        <a href="environmental-issues.html">Issues</a>
+        <a href="climate-system.html">Climate</a>
+        <a href="conservation.html">Conservation</a>
+        <a href="international-agreements.html">Agreements</a>
+        <a href="indian-laws.html">Laws</a>
+        <a href="disaster-management.html">Disaster</a>
+        <a href="sustainable-development.html">SDGs</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="notes.html">Notes</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search-wrap">
+          <button class="nav-search-toggle" id="searchToggle" title="Search Topics" aria-label="Search">🔍</button>
+          <div class="search-box" id="searchBox">
+            <div class="search-input-wrap">
+              <span>🔍</span>
+              <input id="searchInput" type="text" placeholder="Search topics..." autocomplete="off" />
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle1" aria-label="Toggle Theme">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="ecology.html">🌿 Ecology Basics</a>
+    <a href="biodiversity.html">🦋 Biodiversity</a>
+    <a href="environmental-issues.html">⚠️ Environmental Issues</a>
+    <a href="climate-system.html">🌍 Climate System</a>
+    <a href="conservation.html">🛡️ Conservation</a>
+    <a href="international-agreements.html">🌐 International Agreements</a>
+    <a href="indian-laws.html">⚖️ Indian Laws</a>
+    <a href="disaster-management.html">🆘 Disaster Management</a>
+    <a href="sustainable-development.html">♻️ Sustainable Development</a>
+    <a href="quiz.html">📝 Quiz</a>
+    <a href="notes.html">📊 Notes & Progress</a>
+  </div>
+</nav>
+
+<!-- ── Hero Section ── -->
+<section class="hero-section" id="home">
+  <div class="hero-bg">
+    <div class="hero-blob blob-1 parallax-el"></div>
+    <div class="hero-blob blob-2 parallax-el"></div>
+    <div class="hero-blob blob-3 parallax-el"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Left Content -->
+      <div class="hero-left animate-fadeUp">
+        <div class="hero-badge">🌱 UPSC 2025 &nbsp;|&nbsp; Complete Environment Series</div>
+        <h1 class="hero-h1">
+          <span>Master</span>
+          <span class="gradient-text">Environment &</span>
+          <span class="gradient-text">Ecology</span>
+          <span>for UPSC</span>
+        </h1>
+        <p class="hero-sub">
+          A premium learning platform with interactive diagrams, case studies, previous year questions, 
+          and smart quizzes. Built for serious UPSC aspirants.
+        </p>
+        <div class="hero-actions">
+          <a href="ecology.html" class="btn btn-primary btn-lg">🚀 Start Learning</a>
+          <a href="quiz.html" class="btn btn-secondary btn-lg">📝 Take Quiz</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-val"><span data-count="10">0</span>+</div>
+            <div class="hero-stat-label">Topics Covered</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-val"><span data-count="200">0</span>+</div>
+            <div class="hero-stat-label">PYQ Questions</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-val"><span data-count="50">0</span>+</div>
+            <div class="hero-stat-label">Diagrams & Maps</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-val"><span data-count="30">0</span>+</div>
+            <div class="hero-stat-label">Case Studies</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Visual -->
+      <div class="hero-right animate-fadeUp delay-3">
+        <div class="hero-visual">
+          <div class="floating-badge fb-1">🌡️ Climate Change Ready</div>
+          <div class="floating-badge fb-2">📊 Progress Tracking</div>
+          <div class="ecosystem-diagram">
+            <div class="eco-title">🌿 Ecosystem Energy Flow</div>
+            <div class="eco-chain">
+              <div class="eco-node"><span class="icon">☀️</span><span class="lbl">Sun</span></div>
+              <span class="eco-arrow">→</span>
+              <div class="eco-node"><span class="icon">🌾</span><span class="lbl">Producer</span></div>
+              <span class="eco-arrow">→</span>
+              <div class="eco-node"><span class="icon">🐛</span><span class="lbl">Herbivore</span></div>
+              <span class="eco-arrow">→</span>
+              <div class="eco-node"><span class="icon">🦎</span><span class="lbl">Carnivore</span></div>
+              <span class="eco-arrow">→</span>
+              <div class="eco-node"><span class="icon">🦅</span><span class="lbl">Apex</span></div>
+            </div>
+            <div class="eco-info">
+              <div class="eco-info-item">🔢 10% Energy Transfer Rule</div>
+              <div class="eco-info-item">♻️ Nutrient Cycling</div>
+              <div class="eco-info-item">📉 Energy Loss at Each Level</div>
+              <div class="eco-info-item">🌱 Biogeochemical Cycles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features Section ── -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="text-center reveal mb-4">
+      <div class="section-label">📚 Platform Features</div>
+      <h2>Everything You Need to <span class="gradient-text">Crack UPSC Ecology</span></h2>
+      <p style="max-width:560px;margin:1rem auto 0;">From concept clarity to exam-day confidence — we've built it all for you.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#dcfce7;">🗺️</div>
+        <h4>Visual Diagrams</h4>
+        <p>Ecosystem maps, food chains, pollution cycles — all illustrated clearly.</p>
+      </div>
+      <div class="feat-card reveal delay-1">
+        <div class="feat-icon" style="background:#e0f2fe;">📋</div>
+        <h4>Case Studies</h4>
+        <p>Real-world Indian & global environmental case studies for deep context.</p>
+      </div>
+      <div class="feat-card reveal delay-2">
+        <div class="feat-icon" style="background:#fef3c7;">❓</div>
+        <h4>PYQ Analysis</h4>
+        <p>Previous Year Questions (2000–2024) with detailed explanations.</p>
+      </div>
+      <div class="feat-card reveal delay-3">
+        <div class="feat-icon" style="background:#f0fdf4;">🧠</div>
+        <h4>Mind Maps</h4>
+        <p>Topic mind maps for rapid revision before the exam.</p>
+      </div>
+      <div class="feat-card reveal delay-4">
+        <div class="feat-icon" style="background:#fce7f3;">📝</div>
+        <h4>MCQ Quiz</h4>
+        <p>50+ smart questions with instant feedback and detailed answers.</p>
+      </div>
+      <div class="feat-card reveal delay-5">
+        <div class="feat-icon" style="background:#ede9fe;">📊</div>
+        <h4>Progress Tracker</h4>
+        <p>Track your learning journey across all 10 topics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ── -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-val"><span data-count="10">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Major Topics</div>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <div class="stat-val"><span data-count="200">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">PYQs Covered</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-val"><span data-count="50">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Visual Diagrams</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-val"><span data-count="30">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Case Studies</div>
+      </div>
+      <div class="stat-item reveal delay-4">
+        <div class="stat-val"><span data-count="15">0</span><span class="stat-suffix">k+</span></div>
+        <div class="stat-label">Aspirants Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Topic Explorer ── -->
+<section class="section" id="topics">
+  <div class="container">
+    <div class="text-center reveal mb-4">
+      <div class="section-label">🌍 All Topics</div>
+      <h2>Complete <span class="gradient-text">Environment Syllabus</span></h2>
+      <p style="max-width:540px;margin:1rem auto 0;">Click any topic to begin your deep-dive learning session.</p>
+    </div>
+    <div class="topic-links-grid">
+      <a href="ecology.html" class="tl-card reveal" style="--tl-color:#16a34a;--tl-bg:#dcfce7;">
+        <div class="tl-icon">🌿</div>
+        <div class="tl-text">
+          <h4>Ecology Basics</h4>
+          <p>Ecosystem, Food Chain, Energy Flow, Pyramids</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="biodiversity.html" class="tl-card reveal delay-1" style="--tl-color:#0ea5e9;--tl-bg:#e0f2fe;">
+        <div class="tl-icon">🦋</div>
+        <div class="tl-text">
+          <h4>Biodiversity</h4>
+          <p>Hotspots, Conservation, Levels of Biodiversity</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="environmental-issues.html" class="tl-card reveal delay-2" style="--tl-color:#ef4444;--tl-bg:#fee2e2;">
+        <div class="tl-icon">⚠️</div>
+        <div class="tl-text">
+          <h4>Environmental Issues</h4>
+          <p>Pollution, Climate Change, Ozone, Acid Rain</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="climate-system.html" class="tl-card reveal delay-3" style="--tl-color:#f59e0b;--tl-bg:#fef3c7;">
+        <div class="tl-icon">🌡️</div>
+        <div class="tl-text">
+          <h4>Climate System</h4>
+          <p>Greenhouse Effect, Carbon Cycle, Climate Agreements</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="conservation.html" class="tl-card reveal delay-1" style="--tl-color:#16a34a;--tl-bg:#dcfce7;">
+        <div class="tl-icon">🏔️</div>
+        <div class="tl-text">
+          <h4>Conservation</h4>
+          <p>National Parks, Sanctuaries, Biosphere Reserves</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="international-agreements.html" class="tl-card reveal delay-2" style="--tl-color:#6366f1;--tl-bg:#ede9fe;">
+        <div class="tl-icon">🌐</div>
+        <div class="tl-text">
+          <h4>International Agreements</h4>
+          <p>UNFCCC, Kyoto, Paris, Montreal Protocol</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="indian-laws.html" class="tl-card reveal delay-3" style="--tl-color:#d97706;--tl-bg:#fef3c7;">
+        <div class="tl-icon">⚖️</div>
+        <div class="tl-text">
+          <h4>Indian Environmental Laws</h4>
+          <p>EPA, Wildlife Protection Act, Forest Conservation</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="disaster-management.html" class="tl-card reveal delay-1" style="--tl-color:#ef4444;--tl-bg:#fee2e2;">
+        <div class="tl-icon">🆘</div>
+        <div class="tl-text">
+          <h4>Disaster Management</h4>
+          <p>Floods, Cyclones, Earthquakes, Preparedness</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="sustainable-development.html" class="tl-card reveal delay-2" style="--tl-color:#0ea5e9;--tl-bg:#e0f2fe;">
+        <div class="tl-icon">♻️</div>
+        <div class="tl-text">
+          <h4>Sustainable Development</h4>
+          <p>SDGs, Renewable Energy, Environmental Governance</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+      <a href="quiz.html" class="tl-card reveal delay-3" style="--tl-color:#6366f1;--tl-bg:#ede9fe;">
+        <div class="tl-icon">📝</div>
+        <div class="tl-text">
+          <h4>MCQ Quiz</h4>
+          <p>Test your knowledge with 50+ UPSC-style questions</p>
+        </div>
+        <span class="tl-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Progress Dashboard Preview ── -->
+<section class="section" style="background:var(--bg-alt);" id="progress">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:3rem;">
+      <div class="reveal">
+        <div class="section-label">📊 Progress Tracker</div>
+        <h2>Track Your <span class="gradient-text">Learning Journey</span></h2>
+        <p class="mt-2">Every topic you visit is automatically tracked. Watch your completion percentage grow as you master each subject.</p>
+        <div class="mt-3">
+          <a href="notes.html" class="btn btn-primary">View Full Dashboard</a>
+        </div>
+      </div>
+      <div class="reveal delay-2">
+        <div class="progress-preview">
+          <div class="pp-header">
+            <h4>📊 My Learning Progress</h4>
+            <span class="badge badge-green">Active</span>
+          </div>
+          <div class="pp-score">
+            <div class="pp-score-val global-progress-val">0%</div>
+            <div class="pp-score-label">Topics Completed</div>
+          </div>
+          <div class="pp-topics">
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Ecology Basics</span><span>10%</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="10"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Biodiversity</span><span>20%</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="20"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Climate System</span><span>15%</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="15"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Environmental Issues</span><span>30%</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="30"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Quote ── -->
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-card reveal">
+      <div class="quote-icon">🌿</div>
+      <p class="quote-text">"The environment and ecology section of UPSC Prelims carries significant weightage — typically 12–18 questions. A systematic, visual approach to studying biodiversity, climate, and environmental laws can be the difference between clearing and missing the cut-off."</p>
+      <div class="quote-author">— EcoUPSC Expert Mentors</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Section ── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card reveal">
+      <h2>Ready to Master Environment & Ecology?</h2>
+      <p>Start with Ecology Basics or jump directly to your weak topic. Progress is tracked automatically.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="ecology.html" class="btn btn-white btn-lg">🌿 Start with Ecology</a>
+        <a href="quiz.html" class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4);">📝 Take Quiz First</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:.75rem;">
+          <div class="logo-icon">🌿</div>
+          <span>EcoUPSC</span>
+        </div>
+        <p>A premium Environment & Ecology learning platform designed for UPSC aspirants. Clear concepts, visual learning, and exam-focused content.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Core Topics</h5>
+        <ul>
+          <li><a href="ecology.html">Ecology Basics</a></li>
+          <li><a href="biodiversity.html">Biodiversity</a></li>
+          <li><a href="environmental-issues.html">Environmental Issues</a></li>
+          <li><a href="climate-system.html">Climate System</a></li>
+          <li><a href="conservation.html">Conservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal & Policy</h5>
+        <ul>
+          <li><a href="international-agreements.html">International Agreements</a></li>
+          <li><a href="indian-laws.html">Indian Laws</a></li>
+          <li><a href="disaster-management.html">Disaster Management</a></li>
+          <li><a href="sustainable-development.html">SDGs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Practice</h5>
+        <ul>
+          <li><a href="quiz.html">MCQ Quiz</a></li>
+          <li><a href="notes.html">Study Notes</a></li>
+          <li><a href="notes.html">Progress Dashboard</a></li>
+          <li><a href="notes.html">Download PDF</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EcoUPSC. Built for UPSC Aspirants.</span>
+      <span>🌿 Master Environment. Clear UPSC.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+  // Extra theme toggle for the second button
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ee-theme', next);
+      document.querySelectorAll('.theme-toggle').forEach(b => {
+        b.innerHTML = next === 'dark' ? '☀️' : '🌙';
+      });
+    });
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
